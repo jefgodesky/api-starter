@@ -1,14 +1,12 @@
 import { describe, it, expect } from 'vitest'
 import { StatusCodes } from 'http-status-codes'
+import createTestAPI from '../../utils/testing/api.ts'
 import t from '../../utils/strings/intl.ts'
-import createAPI from '../../utils/routers/api.ts'
 import versionPath from '../../utils/strings/path.ts'
-import captureLogs from '../../utils/testing/logs.js'
 
 describe('notFound', () => {
   it('handles 404', async () => {
-    const { logger } = captureLogs()
-    const api = createAPI(logger, { autoLogging: false })
+    const { api } = createTestAPI()
     const path = versionPath('/nope')
     const data = { context: { req: { path } } }
     const res = await api.request(path)
