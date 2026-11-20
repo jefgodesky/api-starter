@@ -1,3 +1,5 @@
+import { secureHeaders } from 'hono/secure-headers'
+
 import createAPI from './utils/routers/api.js'
 import logger from './log.js'
 import document from './utils/docs/document.ts'
@@ -6,6 +8,7 @@ import { type RouterMeta } from './types.ts'
 import createRootRouter from './resources/root/router.ts'
 
 const api = createAPI(logger)
+api.use(secureHeaders())
 document(api)
 
 const routers: RouterMeta[] = []
