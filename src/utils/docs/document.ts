@@ -8,16 +8,22 @@ type Bindings = {
 }
 
 const document = (api: API): void => {
-  api.doc('/spec', {
-    openapi: '3.2.1',
-    info: {
-      version: pkg.version,
-      title: 'API Starter'
-    }
+  api.get('/openapi.json', c => {
+    const spec = api.getOpenAPIDocument({
+      openapi: '3.2.1',
+      info: {
+        version: pkg.version,
+        title: 'API Starter'
+      }
+    })
+
+    return c.json(spec, 200, {
+      'Content-Type': 'application/vnd.oai.openapi+json'
+    })
   })
 
   api.get('/docs', Scalar<{ Bindings: Bindings }>(c => ({
-    url: versionPath('/spec'),
+    url: versionPath('/openapi.json'),
     theme: 'bluePlanet',
     layout: 'modern',
     agent: { disabled: true }
