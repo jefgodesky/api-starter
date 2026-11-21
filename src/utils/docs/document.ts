@@ -1,7 +1,7 @@
 import { Scalar } from '@scalar/hono-api-reference'
 import { type API } from '../routers/api.ts'
 import versionPath from '../strings/path.ts'
-import pkg from '../../../package.json' with { type: 'json' }
+import getOpenAPI from './openapi.ts'
 
 type Bindings = {
   ENVIRONMENT: string
@@ -9,15 +9,7 @@ type Bindings = {
 
 const document = (api: API): void => {
   api.get('/openapi.json', c => {
-    const spec = api.getOpenAPIDocument({
-      openapi: '3.2.1',
-      info: {
-        version: pkg.version,
-        title: 'API Starter'
-      }
-    })
-
-    return c.json(spec, 200, {
+    return c.json(getOpenAPI(api), 200, {
       'Content-Type': 'application/vnd.oai.openapi+json'
     })
   })
