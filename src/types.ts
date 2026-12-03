@@ -5,8 +5,11 @@ import {
   type RouteConfigToEnv,
   type RouteHandler
 } from '@hono/zod-openapi'
+import { type JWTPayload } from 'hono/utils/jwt/types'
 
-export interface APIVariables extends HonoLogLayerVariables {}
+export interface APIVariables extends HonoLogLayerVariables {
+  client?: JWTPayload
+}
 
 export interface APIEnv {
   Variables: APIVariables
