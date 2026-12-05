@@ -13,7 +13,7 @@ const createRootListHandler = (routers: RouterMeta[]): APIRouteHandler<typeof ro
       directory[resource] = abs
     }
 
-    c.header('Link', links.join(', '))
+    c.header('Link', links.join(', '), { append: true })
     return c.json(directory)
   }
 }
