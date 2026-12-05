@@ -10,7 +10,7 @@ describe('createRouter', () => {
 
   beforeEach(() => {
     logs = captureLogs()
-    meta = createRouter('test', logs.logger)
+    meta = createRouter('test')
     meta.router.get('/', c => { return c.text('/') })
     meta.router.get('/ping', c => { return c.text('ping') })
   })
@@ -30,7 +30,7 @@ describe('createRouter', () => {
 
   it('keeps different instances’ logs separate', async () => {
     const otherLog = captureLogs()
-    createRouter('other', otherLog.logger)
+    createRouter('other')
     await meta.router.request('/test')
     expect(otherLog.records).toHaveLength(0)
   })
@@ -41,13 +41,5 @@ describe('createRouter', () => {
     expect(a.status).toBe(StatusCodes.OK)
     expect(b.status).toBe(StatusCodes.OK)
     expect(await a.text()).toBe(await b.text())
-  })
-
-  it('uses the X-Request-Id header in the logs', async () => {
-    const id = crypto.randomUUID()
-    await meta.router.request('/test', { headers: { 'X-Request-Id': id } })
-
-    const ids = logs.records.map(r => r.context?.requestId)
-    expect(new Set(ids)).toEqual(new Set([id]))
   })
 })

@@ -3,7 +3,6 @@ import { StatusCodes } from 'http-status-codes'
 import { type RouterMeta } from '../../../types.ts'
 import { type API } from '../../../utils/routers/api.ts'
 import { expectLinkHeaderDocs } from '../../../middlewares/headers/base.test.ts'
-import captureLogs from '../../../utils/testing/logs.ts'
 import createTestAPI from '../../../utils/testing/api.ts'
 import createRouter from '../../../utils/routers/router.ts'
 import versionPath from '../../../utils/version/path.ts'
@@ -16,9 +15,8 @@ describe('GET /', () => {
   let path: string
 
   beforeEach(() => {
-    const { logger } = captureLogs()
-    const doodads = createRouter('doodads', logger)
-    const whatnots = createRouter('whatnots', logger)
+    const doodads = createRouter('doodads')
+    const whatnots = createRouter('whatnots')
     routers = [doodads, whatnots]
 
     const test = createTestAPI()

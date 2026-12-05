@@ -45,4 +45,12 @@ describe('createAPI', () => {
     expect(b.status).toBe(StatusCodes.OK)
     expect(await a.text()).toBe(await b.text())
   })
+
+  it('uses the X-Request-Id header in the logs', async () => {
+    const id = crypto.randomUUID()
+    await api.request(versionPath('/ping'), { headers: { 'X-Request-Id': id } })
+
+    const ids = logs.records.map(r => r.context?.requestId)
+    expect(new Set(ids)).toEqual(new Set([id]))
+  })
 })
