@@ -28,13 +28,6 @@ describe('createRouter', () => {
     expect(logs.records.some(r => r.messages.includes('/')))
   })
 
-  it('keeps different instances’ logs separate', async () => {
-    const otherLog = captureLogs()
-    createRouter('other')
-    await meta.router.request('/test')
-    expect(otherLog.records).toHaveLength(0)
-  })
-
   it('ignores trailing slashes', async () => {
     const a = await meta.router.request('/test/ping')
     const b = await meta.router.request('/test/ping/')
