@@ -2,7 +2,7 @@ import { describe, beforeEach, it, expect } from 'vitest'
 import { StatusCodes } from 'http-status-codes'
 import captureLogs, { type LogCapture } from '../testing/logs.js'
 import createAPI, { type API } from './api.js'
-import versionPath from '../strings/path.js'
+import versionPath from '../version/path.ts'
 
 describe('createAPI', () => {
   let api: API

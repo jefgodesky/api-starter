@@ -2,7 +2,7 @@ import { describe, beforeEach, it, expect } from 'vitest'
 import { type API } from '../utils/routers/api.ts'
 import { expectLinkHeaderDocs } from './headers/base.test.ts'
 import createTestAPI from '../utils/testing/api.ts'
-import versionPath from '../utils/strings/path.ts'
+import versionPath from '../utils/version/path.ts'
 
 describe('addBaseMiddleware', () => {
   let api: API

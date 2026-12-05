@@ -1,6 +1,6 @@
 import { type APIRouteHandler, type RouterMeta } from '../../../types.ts'
 import route from './route.ts'
-import versionPath from '../../../utils/strings/path.ts'
+import versionPath from '../../../utils/version/path.ts'
 
 const createRootListHandler = (routers: RouterMeta[]): APIRouteHandler<typeof route> => {
   return c => {

@@ -6,7 +6,7 @@ import { expectLinkHeaderDocs } from '../../../middlewares/headers/base.test.ts'
 import captureLogs from '../../../utils/testing/logs.ts'
 import createTestAPI from '../../../utils/testing/api.ts'
 import createRouter from '../../../utils/routers/router.ts'
-import versionPath from '../../../utils/strings/path.ts'
+import versionPath from '../../../utils/version/path.ts'
 import route from './route.ts'
 import createRootListHandler from './handler.ts'
 

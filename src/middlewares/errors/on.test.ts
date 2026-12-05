@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { StatusCodes } from 'http-status-codes'
 import createTestAPI from '../../utils/testing/api.ts'
-import versionPath from '../../utils/strings/path.ts'
+import versionPath from '../../utils/version/path.ts'
 import t from '../../utils/strings/intl.ts'
 
 describe('onError', () => {

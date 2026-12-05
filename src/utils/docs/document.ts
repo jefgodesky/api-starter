@@ -1,6 +1,6 @@
 import { Scalar } from '@scalar/hono-api-reference'
 import { type API } from '../routers/api.ts'
-import versionPath from '../strings/path.ts'
+import versionPath from '../version/path.ts'
 import getOpenAPI from './openapi.ts'
 
 type Bindings = {

@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { StatusCodes } from 'http-status-codes'
 import createTestAPI from '../../utils/testing/api.ts'
 import t from '../../utils/strings/intl.ts'
-import versionPath from '../../utils/strings/path.ts'
+import versionPath from '../../utils/version/path.ts'
 
 describe('notFound', () => {
   it('handles 404', async () => {

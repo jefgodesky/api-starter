@@ -2,7 +2,7 @@ import { describe, beforeEach, it, expect } from 'vitest'
 import { type API } from '../../utils/routers/api.ts'
 import createTestAPI from '../../utils/testing/api.ts'
 import getRoot from '../../utils/strings/root.ts'
-import versionPath from '../../utils/strings/path.ts'
+import versionPath from '../../utils/version/path.ts'
 
 export const expectLinkHeaderDocs = async (
   api: API,
