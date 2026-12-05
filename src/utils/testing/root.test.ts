@@ -5,7 +5,7 @@ import parseVersion from '../version/parse.ts'
 describe('getTestRoot', () => {
   const setEnv = async (): Promise<(v?: Version) => string> => {
     vi.resetModules()
-    vi.stubEnv('BASE_URL', 'http://localhost:3000')
+    vi.stubEnv('BASE_URL', 'http://localhost:8000')
     return (await import('./root.ts')).default
   }
 
@@ -15,12 +15,12 @@ describe('getTestRoot', () => {
 
   it('returns the test API root', async () => {
     const getTestRoot = await setEnv()
-    expect(getTestRoot()).toEqual('http://api:3000/v1')
+    expect(getTestRoot()).toEqual('http://api:8000/v1')
   })
 
   it('can take a different version', async () => {
     const getTestRoot = await setEnv()
     const v = parseVersion('3.2.1')
-    expect(getTestRoot(v)).toEqual('http://api:3000/v3')
+    expect(getTestRoot(v)).toEqual('http://api:8000/v3')
   })
 })
