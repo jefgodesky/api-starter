@@ -1,8 +1,8 @@
 import { type LogLayer } from 'loglayer'
-import { honoLogLayer } from '@loglayer/hono'
+import { honoLogLayer, type HonoAutoLoggingConfig } from '@loglayer/hono'
 
 import type { Router } from '../../types.ts'
-import createRouter, { type RouterOptions } from './router.js'
+import createRouter from './router.js'
 import logger from '../../log.ts'
 import parseVersion from '../version/parse.ts'
 import getRequestId from '../logger/request-id.ts'
@@ -10,9 +10,13 @@ import addBaseMiddleware from '../../middlewares/base.ts'
 
 export type API = Router
 
+export interface APIOptions {
+  autoLogging?: boolean | HonoAutoLoggingConfig
+}
+
 const createAPI = (
   log?: LogLayer,
-  { autoLogging = true }: RouterOptions = {}
+  { autoLogging = true }: APIOptions = {}
 ): API => {
   const { path } = parseVersion()
   const { router } = createRouter(path)
