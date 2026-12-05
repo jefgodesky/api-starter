@@ -1,8 +1,8 @@
 import { describe, beforeEach, it, expect } from 'vitest'
 import { StatusCodes } from 'http-status-codes'
 import captureLogs, { type LogCapture } from '../testing/logs.js'
-import createAPI, { type API } from './api.js'
 import versionPath from '../version/path.ts'
+import createAPI, { type API } from './api.js'
 
 describe('createAPI', () => {
   let api: API
@@ -44,6 +44,13 @@ describe('createAPI', () => {
     expect(a.status).toBe(StatusCodes.OK)
     expect(b.status).toBe(StatusCodes.OK)
     expect(await a.text()).toBe(await b.text())
+  })
+
+  it('logs each request once', async () => {
+    await api.request(versionPath('/ping'))
+    const messages = logs.records.map(r => r.messages.join(' '))
+    expect(messages.filter(m => m === 'incoming request')).toHaveLength(1)
+    expect(messages.filter(m => m === 'request completed')).toHaveLength(1)
   })
 
   it('uses the X-Request-Id header in the logs', async () => {
