@@ -4,6 +4,7 @@ import { honoLogLayer, type HonoAutoLoggingConfig } from '@loglayer/hono'
 import { type APIEnv, type RouterMeta } from '../../types.ts'
 import logger from '../../log.js'
 import defaultHook from '../../middlewares/errors/validation.ts'
+import getRequestId from '../logger/request-id.ts'
 
 export interface RouterOptions {
   autoLogging?: boolean | HonoAutoLoggingConfig
@@ -21,7 +22,8 @@ const createRouter = (
   const router = new OpenAPIHono<APIEnv>({
     strict: false, defaultHook
   }).basePath(path)
-  router.use(honoLogLayer({ instance, autoLogging }))
+  router.use(honoLogLayer({ instance, autoLogging, requestId: getRequestId }))
+
   return {
     resource,
     path: `/${resource}`,
