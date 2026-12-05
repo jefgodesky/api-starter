@@ -29,6 +29,10 @@ jobs:
         with:
           node-version: 24
           cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint
+        run: pnpm lint
       - name: Start API container
         run: |
           docker compose -f ./env/test-workflow/compose.yaml up --build -d
