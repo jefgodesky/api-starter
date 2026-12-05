@@ -67,4 +67,6 @@ services:
     depends_on:
       api-v1:
         condition: service_healthy
+      nginx:
+        condition: service_healthy
     command: pnpm test
