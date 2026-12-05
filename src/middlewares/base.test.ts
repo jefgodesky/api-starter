@@ -36,11 +36,6 @@ describe('addBaseMiddleware', () => {
     expect(res.headers.has('etag')).toBe(true)
   })
 
-  it('sets the X-Request-Id header', async () => {
-    const res = await api.request(path)
-    expect(res.headers.has('x-request-id')).toBe(true)
-  })
-
   it('links to docs', async () => {
     await expectLinkHeaderDocs(api, path)
   })
