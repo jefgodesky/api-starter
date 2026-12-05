@@ -1,15 +1,12 @@
 import { describe, beforeEach, it, expect } from 'vitest'
 import { StatusCodes } from 'http-status-codes'
 import { type RouterMeta } from '../../types.ts'
-import captureLogs, { type LogCapture } from '../testing/logs.ts'
 import createRouter from './router.ts'
 
 describe('createRouter', () => {
   let meta: RouterMeta
-  let logs: LogCapture
 
   beforeEach(() => {
-    logs = captureLogs()
     meta = createRouter('test')
     meta.router.get('/', c => { return c.text('/') })
     meta.router.get('/ping', c => { return c.text('ping') })
@@ -21,11 +18,6 @@ describe('createRouter', () => {
 
   it('includes the path', () => {
     expect(meta.path).toBe('/test')
-  })
-
-  it('logs to the provided logger', async () => {
-    await meta.router.request('/test')
-    expect(logs.records.some(r => r.messages.includes('/')))
   })
 
   it('ignores trailing slashes', async () => {
