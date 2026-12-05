@@ -34,7 +34,7 @@ A template for creating new RESTful APIs with
   version, with each one scoped to a different versioned path by an
   [nginx](https://nginx.org/) reverse proxy.
 - **OpenAPI documentation.** Find full documentation for your API,
-  all of its endpoints, and the scheams they use at `/v1/docs`, or
+  all of its endpoints, and the schemas they use at `/v1/docs`, or
   export that for things like client-side type safety from
   `/v1/spec`.
 
@@ -57,14 +57,14 @@ add a new version:
 versions:
   - path: /v1
     status: latest-version
-    image: ghcr.io/username/example-api:v1
+    image: ghcr.io/username/example-api:1
   - path: /v2
     status: successor-version
 ```
 
 When you run `pnpm versions` will update all of the configuration files
 you need so that when you run the API, `/v1` will serve the API from
-the release package at `ghcr.io/username/example-api:v1`, while the
+the release package at `ghcr.io/username/example-api:1`, while the
 current state of your code will be served at `/v2`.
 
 When you’re ready to launch version 2, just change the status entries
@@ -74,7 +74,7 @@ and run `pnpm versions` again.
 versions:
   - path: /v1
     status: predecessor-version
-    image: ghcr.io/username/example-api:v1
+    image: ghcr.io/username/example-api:1
   - path: /v2
     status: latest-version
 ```
@@ -85,10 +85,10 @@ And when you start work on version 3:
 versions:
   - path: /v1
     status: predecessor-version
-    image: ghcr.io/username/example-api:v1
+    image: ghcr.io/username/example-api:1
   - path: /v2
     status: latest-version
-    image: ghcr.io/username/example-api:v2
+    image: ghcr.io/username/example-api:2
   - path: /v3
     status: successor-version
 ```
@@ -99,7 +99,7 @@ Retiring a version is as simple as removing it from the YAML file.
 versions:
   - path: /v2
     status: latest-version
-    image: ghcr.io/username/example-api:v2
+    image: ghcr.io/username/example-api:2
   - path: /v3
     status: successor-version
 ```
