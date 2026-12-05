@@ -4,7 +4,9 @@ import env from '../../env.ts'
 const { RUN_INT_TESTS } = env
 
 describe.runIf(RUN_INT_TESTS)('Caching', () => {
-  const url = 'http://nginx/v1'
+  const getURL = (): string => {
+    return `http://nginx/v1?test=${crypto.randomUUID()}`
+  }
 
   const mockCache = async (
     url: string,
@@ -25,12 +27,12 @@ describe.runIf(RUN_INT_TESTS)('Caching', () => {
   }
 
   it('caches an anonymous GET request', async () => {
-    await expectCache(url, {}, 'MISS', 'HIT')
+    await expectCache(getURL(), {}, 'MISS', 'HIT')
   })
 
   it('skips a request with Bearer authentication', async () => {
     const headers = { Authorization: `Bearer ${crypto.randomUUID()}` }
-    await expectCache(url, headers, 'BYPASS', 'BYPASS')
+    await expectCache(getURL(), headers, 'BYPASS', 'BYPASS')
   })
 
   it('skips on error', async () => {
