@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it } from 'vitest'
 import { Hono } from 'hono'
+import expectHeader from '../../utils/testing/header.ts'
 import noStore from './nostore.ts'
 
 describe('noStore', () => {
@@ -13,11 +14,11 @@ describe('noStore', () => {
 
   it('sends no-store when a response isn’t cached', async () => {
     const res = await app.request('/no-store')
-    expect(res.headers.get('Cache-Control')).toBe('no-store')
+    expectHeader(res, 'Cache-Control', 'no-store')
   })
 
   it('keeps an existing Cache-Control', async () => {
     const res = await app.request('/stored')
-    expect(res.headers.get('Cache-Control')).toBe('public, max-age=30')
+    expectHeader(res, 'Cache-Control', 'public, max-age=30')
   })
 })

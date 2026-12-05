@@ -1,6 +1,7 @@
-import { describe, beforeEach, it, expect } from 'vitest'
+import { describe, beforeEach, it } from 'vitest'
 import { type API } from '../utils/routers/api.ts'
-import { expectLinkHeaderDocs } from './headers/base.test.ts'
+import expectHeader from '../utils/testing/header.ts'
+import expectLinkHeaderDocs from '../utils/testing/link-docs.ts'
 import createTestAPI from '../utils/testing/api.ts'
 import versionPath from '../utils/version/path.ts'
 
@@ -18,22 +19,22 @@ describe('addBaseMiddleware', () => {
 
   it('sets secure headers', async () => {
     const res = await api.request(path)
-    expect(res.headers.has('access-control-allow-origin')).toBe(true)
-    expect(res.headers.has('access-control-expose-headers')).toBe(true)
-    expect(res.headers.has('strict-transport-security')).toBe(true)
-    expect(res.headers.has('x-xss-protection')).toBe(true)
+    expectHeader(res, 'strict-transport-security')
+    expectHeader(res, 'x-xss-protection')
+    expectHeader(res, 'cross-origin-opener-policy')
+    expectHeader(res, 'cross-origin-resource-policy')
   })
 
   it('sets CORS headers', async () => {
     const res = await api.request(path)
-    expect(res.headers.has('cross-origin-opener-policy')).toBe(true)
-    expect(res.headers.has('cross-origin-resource-policy')).toBe(true)
+    expectHeader(res, 'access-control-allow-origin')
+    expectHeader(res, 'access-control-expose-headers')
   })
 
   it('sets caching headers', async () => {
     const res = await api.request(path)
-    expect(res.headers.has('cache-control')).toBe(true)
-    expect(res.headers.has('etag')).toBe(true)
+    expectHeader(res, 'cache-control')
+    expectHeader(res, 'etag')
   })
 
   it('links to docs', async () => {
