@@ -29,9 +29,8 @@ services:
     volumes:
       - ../nginx.conf:/etc/nginx/templates/default.conf.template:ro
       - ../versions.json:/etc/nginx/api/versions.json:ro
-    environment:
-      NGINX_RATE_LIMIT: 1000r/s
-      NGINX_RATE_BURST: 2000
+    env_file:
+      - nginx.env
     healthcheck:
       test: [ 'CMD', 'wget', '-q', '--spider', 'http://127.0.0.1/health' ]
       interval: 2s
@@ -42,7 +41,7 @@ services:
     build:
       context: ../..
       dockerfile: Dockerfile
-      target: runtime
+      target: api
     container_name: api-v1
     env_file:
       - postgres.env

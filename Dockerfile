@@ -21,7 +21,7 @@ COPY src ./src
 CMD ["pnpm", "test"]
 
 # API
-FROM base AS runtime
+FROM base AS api
 ENV NODE_ENV=production
 RUN pnpm install --frozen-lockfile --prod
 COPY intl ./intl
@@ -29,3 +29,10 @@ COPY env/healthcheck.ts ./env/
 COPY --from=build /api/dist ./dist
 USER node
 CMD ["node", "dist/index.js"]
+
+# Dev
+FROM deps AS dev
+COPY tsconfig.json ./
+COPY intl ./intl
+COPY src ./src
+CMD ["pnpm", "exec", "tsx", "watch", "--clear-screen=false", "src/index.ts"]

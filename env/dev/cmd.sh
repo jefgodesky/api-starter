@@ -3,6 +3,5 @@ export COMPOSE_FILE=env/dev/compose.yaml
 
 docker compose down
 if [ "$1" != "down" ]; then
-  docker compose build
-  docker compose up -d
+  docker compose up --build --watch
 fi
