@@ -20,6 +20,7 @@
     "dev:restart": "pnpm run dev:stop && pnpm run dev",
     "build": "tsc",
     "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:int": "./env/test/cmd.sh",
     "lint": "eslint ./src",
