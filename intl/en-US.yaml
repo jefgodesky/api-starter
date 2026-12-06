@@ -40,3 +40,8 @@ docs:
         link: >
           A comma-separated list of links. See the
           [MDN documentation on the Link header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Link).
+  widgets:
+    get:
+      200:
+        main: >
+          Returns a paginated list of all of the widgets available.
