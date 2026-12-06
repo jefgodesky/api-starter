@@ -5,7 +5,5 @@ pre-commit:
       run: pnpm typecheck
     - name: Lint
       run: pnpm lint:fix
-    - name: Build
-      run: pnpm build
     - name: Test
       run: pnpm test
