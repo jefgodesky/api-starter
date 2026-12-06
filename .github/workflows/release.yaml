@@ -40,7 +40,7 @@ jobs:
       - uses: docker/build-push-action@v7
         with:
           context: .
-          target: runtime
+          target: api
           push: true
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
