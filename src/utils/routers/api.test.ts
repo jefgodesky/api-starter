@@ -18,7 +18,8 @@ describe('createAPI', () => {
 
   it('logs to the provided logger', async () => {
     await api.request(versionPath('/'))
-    expect(logs.records.some(r => r.messages.includes('/')))
+    const urls = logs.records.map(r => r.data?.metadata.req.url)
+    expect(urls).toContain(versionPath('/'))
   })
 
   it('keeps different instances’ logs separate', async () => {
