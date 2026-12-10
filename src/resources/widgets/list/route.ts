@@ -6,7 +6,7 @@ import schema from '../schemas.ts'
 import t from '../../../utils/strings/intl.ts'
 
 const route = createRoute({
-  tags: ['Widgets'],
+  tags: [t('docs.widgets.name')],
   method: 'get',
   path: '/',
   middleware: [
