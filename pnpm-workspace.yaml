@@ -3,3 +3,5 @@ allowBuilds:
   lefthook: true
 minimumReleaseAgeExclude:
   - '@revolutionarygamesco/common@1.5.3'
+overrides:
+  '@typescript-eslint/typescript-estree>@typescript/native:peer': '7'
