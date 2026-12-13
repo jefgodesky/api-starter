@@ -25,7 +25,9 @@
     "test:int": "./env/test/cmd.sh",
     "test:watch": "vitest",
     "lint": "eslint ./src",
-    "lint:fix": "pnpm run lint --fix"
+    "lint:fix": "pnpm run lint --fix",
+    "migrate:gen": "pnpm drizzle-kit generate",
+    "migrate": "pnpm drizzle-kit push"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
