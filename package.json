@@ -26,8 +26,7 @@
     "test:watch": "vitest",
     "lint": "eslint ./src",
     "lint:fix": "pnpm run lint --fix",
-    "migrate:gen": "pnpm drizzle-kit generate",
-    "migrate": "pnpm drizzle-kit push"
+    "migrate:gen": "pnpm drizzle-kit generate"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",

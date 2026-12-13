@@ -37,6 +37,21 @@ services:
       timeout: 2s
       retries: 15
 
+  migrate:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+      target: dev
+    container_name: migrate
+    env_file:
+      - postgres.env
+      - nginx.env
+      - api.env
+    depends_on:
+      postgres:
+        condition: service_healthy
+    command: ['pnpm', 'exec', 'tsx', 'src/migrate.ts']
+
   api-v1:
     build:
       context: ../..
@@ -48,8 +63,8 @@ services:
       - nginx.env
       - api.env
     depends_on:
-      postgres:
-        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
     develop:
       watch:
         - action: sync

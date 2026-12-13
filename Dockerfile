@@ -27,6 +27,7 @@ RUN pnpm install --frozen-lockfile --prod
 COPY intl ./intl
 COPY env/healthcheck.ts ./env/
 COPY --from=build /api/dist ./dist
+COPY src/migrations ./dist/migrations
 USER node
 CMD ["node", "dist/index.js"]
 
