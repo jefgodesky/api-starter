@@ -1,4 +1,4 @@
-FROM node:24-slim AS base
+FROM node:26-slim AS base
 RUN npm install -g pnpm@12.29.0
 WORKDIR /api
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
