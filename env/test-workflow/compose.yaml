@@ -1,16 +1,13 @@
 name: api_starter_test
 
-volumes:
-  db: {}
-
 services:
   postgres:
     container_name: postgres
     image: postgres:19-alpine
     ports:
       - '5432:5432'
-    volumes:
-      - db:/var/lib/postgresql
+    tmpfs:
+      - /var/lib/postgresql
     env_file:
       - postgres.env
     healthcheck:
