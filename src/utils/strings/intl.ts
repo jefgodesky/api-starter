@@ -12,7 +12,7 @@ const BASE_ERROR = '{key} does not exist.'
 
 export const loadDict = (): Record<string, unknown> => {
   const dirname = import.meta.dirname
-  const filename = `${dirname}/../../../intl/${env.LANG}.yaml`
+  const filename = `${dirname}/../../../intl/${env.DEFAULT_LANG}.yaml`
   const yaml = readFileSync(filename, { encoding: 'utf8' })
   return parse(yaml) as Record<string, unknown>
 }

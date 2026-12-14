@@ -33,7 +33,7 @@ CMD ["node", "dist/index.js"]
 
 # Dev
 FROM deps AS dev
-COPY tsconfig.json ./
+COPY tsconfig.json drizzle.config.ts ./
 COPY intl ./intl
 COPY src ./src
 CMD ["pnpm", "exec", "tsx", "watch", "--clear-screen=false", "src/index.ts"]

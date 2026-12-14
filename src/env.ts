@@ -13,7 +13,7 @@ const EnvSchema = z.object({
   JWT_SECRET: z.string().default(generateSecret),
   MAX_PAGE_SIZE: z.coerce.number().default(100),
   DEFAULT_PAGE_SIZE: z.coerce.number().default(10),
-  LANG: z.string()
+  DEFAULT_LANG: z.string()
     .default('en-US')
     .superRefine((value, ctx) => {
       const tag = tags(value)
@@ -23,6 +23,7 @@ const EnvSchema = z.object({
       }
     })
     .transform(v => tags(v).format()),
+  RUN_STUDIO: z.stringbool().default(false),
   RUN_INT_TESTS: z.stringbool().default(false),
   RETURN_STACK_TRACE: z.stringbool().default(false),
   PRETTY_LOGS: z.stringbool().default(false),
