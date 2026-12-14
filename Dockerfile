@@ -1,7 +1,7 @@
 FROM node:26-slim AS base
-RUN npm install -g pnpm@12.29.0
 WORKDIR /api
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
+RUN npm install -g pnpm && pnpm --version
 
 # Install dependencies
 FROM base AS deps
