@@ -35,7 +35,7 @@
     "@loglayer/hono": "^2.4.0",
     "@loglayer/plugin-redaction": "^4.1.0",
     "@loglayer/transport-pino": "^3.3.0",
-    "@revolutionarygamesco/common": "^1.5.3",
+    "@revolutionarygamesco/common": "^1.6.0",
     "@scalar/hono-api-reference": "^0.12.30",
     "drizzle-orm": "1.0.0-rc.6",
     "hono": "^4.12.5",
