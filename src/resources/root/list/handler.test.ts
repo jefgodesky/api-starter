@@ -2,6 +2,7 @@ import { describe, beforeEach, it, expect } from 'vitest'
 import { StatusCodes } from 'http-status-codes'
 import { type RouterMeta } from '../../../types.ts'
 import { type API } from '../../../utils/routers/api.ts'
+import parseLink from '../../../utils/testing/link.ts'
 import expectLinkHeaderDocs from '../../../utils/testing/link-docs.ts'
 import createTestAPI from '../../../utils/testing/api.ts'
 import createRouter from '../../../utils/routers/router.ts'
@@ -38,10 +39,10 @@ describe('GET /', () => {
     const res = await api.request(path)
     expect(res.status).toBe(StatusCodes.OK)
 
-    const link = res.headers.get('Link') ?? ''
-    const links = link.split(',').map(link => link.trim())
-    expect(links).toContain(`<${versionPath('doodads')}>`)
-    expect(links).toContain(`<${versionPath('whatnots')}>`)
+    const links = parseLink(res.headers.get('Link') ?? '')
+    const urls = links.map(({ url }) => url)
+    expect(urls).toContain(versionPath('doodads'))
+    expect(urls).toContain(versionPath('whatnots'))
   })
 
   it('also links to the docs', async () => {

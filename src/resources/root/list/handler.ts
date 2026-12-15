@@ -9,7 +9,7 @@ const createRootListHandler = (routers: RouterMeta[]): APIRouteHandler<typeof ro
 
     for (const { path, resource } of routers) {
       const abs = versionPath(path)
-      links.push(`<${abs}>`)
+      links.push(`<${abs}>; rel="service"`)
       directory[resource] = abs
     }
 
