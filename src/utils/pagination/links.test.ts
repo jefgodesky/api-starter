@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from 'vitest'
+import { describe, afterEach, it, expect, vi } from 'vitest'
 import parseLink from '../testing/link.ts'
 import { type PageLimits } from './calc.ts'
 
@@ -10,6 +10,10 @@ describe('getPaginationLinks', () => {
     vi.stubEnv('DEFAULT_PAGE_SIZE', pageSize.toString())
     return (await import('./links.ts')).default
   }
+
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
 
   it('returns pagination links for the first page', async () => {
     const getPaginationLinks = await setEnv()
