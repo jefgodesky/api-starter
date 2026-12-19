@@ -28,16 +28,37 @@ describe('BaseRepository', () => {
       return queries[0].find(c => c.method === method)?.args
     }
 
-    describe('get', () => {
-      it('fetches a record by ID', async () => {
-        const { db, queries } = createMockDB([record])
-        const actual = await new BaseRepository(table, db).get(id)
+    describe('find', () => {
+      it('fetches the earliest matching record', async () => {
+        const earlier = {
+          id: crypto.randomUUID(),
+          name: 'Test',
+          created: new Date(created.getTime() - 60000)
+        }
+
+        const { db, queries } = createMockDB([earlier, record])
+        const where = eq(table.name, 'Test')
+        const actual = await new BaseRepository(table, db).find(where)
         expect(queries).toEqual([[
           { method: 'select', args: [] },
           { method: 'from', args: [table] },
-          { method: 'where', args: [eq(table.id, id)] },
+          { method: 'where', args: [where] },
+          { method: 'orderBy', args: [desc(table.created), desc(table.id)] },
           { method: 'limit', args: [1] }
         ]])
+        expect(actual).toEqual(earlier)
+      })
+
+      it('returns null if nothing matches', async () => {
+        const { db } = createMockDB([])
+        expect(await new BaseRepository(table, db).find(eq(table.name, 'Test'))).toBeNull()
+      })
+    })
+
+    describe('get', () => {
+      it('fetches a record by ID', async () => {
+        const { db } = createMockDB([record])
+        const actual = await new BaseRepository(table, db).get(id)
         expect(actual).toEqual(record)
       })
 

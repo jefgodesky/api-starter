@@ -42,11 +42,17 @@ class BaseRepository<T extends BaseTable> {
     return this.table as PgTable
   }
 
-  async get (id: string): Promise<InferSelectModel<T> | null> {
-    const [row] = await this.db.select().from(this.t)
-      .where(eq(this.table.id, id))
+  async find (where: SQL): Promise<InferSelectModel<T> | null> {
+    const [row] = await this.db.select()
+      .from(this.t)
+      .where(where)
+      .orderBy(...this.stableOrder)
       .limit(1)
     return row as InferSelectModel<T> ?? null
+  }
+
+  async get (id: string): Promise<InferSelectModel<T> | null> {
+    return await this.find(eq(this.table.id, id))
   }
 
   async list (
