@@ -1,9 +1,9 @@
 import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from 'vitest'
 import { sql, eq, desc, type SQL } from 'drizzle-orm'
 import { pgTable, varchar, PgDialect } from 'drizzle-orm/pg-core'
-import { generateDrizzleJson, generateMigration } from 'drizzle-kit/api-postgres'
 import { isUUID } from '@revolutionarygamesco/common'
 import createMockDB, { type MockQuery } from '../testing/db.ts'
+import createTestDBTable from '../testing/db-table.ts'
 import env from '../../env.ts'
 import db from '../../db.ts'
 import BaseRepository, { baseTable } from './repository.ts'
@@ -151,10 +151,7 @@ describe('BaseRepository', () => {
     let created: typeof table.$inferSelect
 
     beforeAll(async () => {
-      const empty = await generateDrizzleJson({})
-      const schema = await generateDrizzleJson({ table })
-      const statements = await generateMigration(empty, schema)
-      for (const statement of statements) await db.execute(sql.raw(statement))
+      await createTestDBTable(tableName, table, db)
     })
 
     beforeEach(async () => {

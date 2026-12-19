@@ -23,8 +23,8 @@ export interface Page<R> {
 export const baseTable = {
   id: uuid().defaultRandom().primaryKey(),
   permissions: char({ length: 2 }).default('64').notNull(),
-  created: timestamp().defaultNow().notNull(),
-  updated: timestamp().defaultNow().$onUpdate(() => new Date()).notNull()
+  created: timestamp({ withTimezone: true }).defaultNow().notNull(),
+  updated: timestamp({ withTimezone: true }).defaultNow().notNull()
 }
 
 class BaseRepository<T extends BaseTable> {
