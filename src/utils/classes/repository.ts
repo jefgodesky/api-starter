@@ -1,0 +1,79 @@
+import { eq, count, desc, type InferSelectModel, type InferInsertModel, type SQL } from 'drizzle-orm'
+import { type PgTable, type PgColumn } from 'drizzle-orm/pg-core/index'
+import { type Database } from '../../db.ts'
+import env from '../../env.ts'
+
+export type BaseTable = PgTable & {
+  id: PgColumn
+  permissions: PgColumn
+  created: PgColumn
+  updated: PgColumn
+}
+
+export interface Page<R> {
+  records: R[]
+  total: number
+}
+
+class BaseRepository<T extends BaseTable> {
+  constructor (
+    protected readonly table: T,
+    protected readonly db: Database
+  ) {}
+
+  protected get order (): SQL {
+    return desc(this.table.created)
+  }
+
+  private get t (): PgTable {
+    return this.table as PgTable
+  }
+
+  async get (id: string): Promise<InferSelectModel<T> | null> {
+    const [row] = await this.db.select().from(this.t)
+      .where(eq(this.table.id, id))
+      .limit(1)
+    return row as InferSelectModel<T> ?? null
+  }
+
+  async list (
+    offset: number = 0,
+    limit: number = env.DEFAULT_PAGE_SIZE ?? 10
+  ): Promise<Page<InferSelectModel<T>>> {
+    const [records, [{ total }]] = await Promise.all([
+      this.db.select().from(this.t).orderBy(this.order).offset(offset).limit(limit),
+      this.db.select({ total: count() }).from(this.t)
+    ])
+    return {
+      records: records as Array<InferSelectModel<T>>,
+      total
+    }
+  }
+
+  async create (
+    values: InferInsertModel<T>
+  ): Promise<InferSelectModel<T>> {
+    const [row] = await this.db.insert(this.t).values(values).returning()
+    return row as InferSelectModel<T>
+  }
+
+  async update (
+    id: string,
+    values: Partial<InferInsertModel<T>>
+  ): Promise<InferSelectModel<T> | null> {
+    const [row] = await this.db.update(this.t)
+      .set(values)
+      .where(eq(this.table.id, id))
+      .returning()
+    return row as InferSelectModel<T> ?? null
+  }
+
+  async delete (id: string): Promise<boolean> {
+    const row = await this.db.delete(this.t)
+      .where(eq(this.table.id, id))
+      .returning({ id: this.table.id })
+    return row.length > 0
+  }
+}
+
+export default BaseRepository
