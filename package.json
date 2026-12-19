@@ -27,7 +27,8 @@
     "lint": "eslint ./src",
     "lint:fix": "pnpm run lint --fix",
     "db:studio": "./env/dev/studio.sh",
-    "db:migrate:gen": "pnpm drizzle-kit generate"
+    "db:migrate:gen": "pnpm drizzle-kit generate",
+    "db:migrate:custom": "drizzle-kit generate --custom"
   },
   "dependencies": {
     "@hono/node-server": "^2.1.11",
