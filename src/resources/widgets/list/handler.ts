@@ -4,8 +4,8 @@ import route from './route.ts'
 import WidgetRepository from '../db/repository.ts'
 
 const handler: APIRouteHandler<typeof route> = async (c) => {
-  const { offset, limit } = readPagination(new URL(c.req.url))
-  const records = await new WidgetRepository().list(offset, limit)
+  const pagination = readPagination(new URL(c.req.url))
+  const records = await new WidgetRepository().list(pagination)
   return c.json(records)
 }
 

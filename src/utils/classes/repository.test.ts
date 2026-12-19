@@ -69,16 +69,30 @@ describe('BaseRepository', () => {
     })
 
     describe('list', () => {
+      it('returns the records for that page and the total', async () => {
+        const { db } = createMockDB([record], [{ total: 42 }])
+        const { records, total } = await new BaseRepository(table, db).list()
+        expect(records).toEqual([record])
+        expect(total).toBe(42)
+      })
+
+      it('filters', async () => {
+        const { db, queries } = createMockDB([record], [{ total: 1 }])
+        const where = eq(table.name, 'Test')
+        await new BaseRepository(table, db).list({ where })
+        expect(getArgs(queries, 'where')).toEqual([where])
+      })
+
       it('applies offset and limit', async () => {
         const { db, queries } = createMockDB([record], [{ total: 1 }])
-        await new BaseRepository(table, db).list(20, 10)
+        await new BaseRepository(table, db).list({ offset: 20, limit: 10 })
         expect(getArgs(queries, 'offset')).toEqual([20])
         expect(getArgs(queries, 'limit')).toEqual([10])
       })
 
       it('orders by created', async () => {
         const { db, queries } = createMockDB([record], [{ total: 1 }])
-        await new BaseRepository(table, db).list(0, 10)
+        await new BaseRepository(table, db).list()
         expect(getArgs(queries, 'orderBy')).toEqual([desc(table.created), desc(table.id)])
       })
 
@@ -88,15 +102,8 @@ describe('BaseRepository', () => {
         }
 
         const { db, queries } = createMockDB([record], [{ total: 1 }])
-        await new UnorderedRepository(table, db).list(0, 10)
+        await new UnorderedRepository(table, db).list()
         expect(getArgs(queries, 'orderBy')).toEqual([desc(table.id)])
-      })
-
-      it('returns the records for that page and the total', async () => {
-        const { db } = createMockDB([record], [{ total: 42 }])
-        const { records, total } = await new BaseRepository(table, db).list(0, 10)
-        expect(records).toEqual([record])
-        expect(total).toBe(42)
       })
     })
 
@@ -174,7 +181,7 @@ describe('BaseRepository', () => {
     it('can page through records', async () => {
       await repo.create({ name: 'Test 2' })
       await repo.create({ name: 'Test 3' })
-      const { records, total } = await repo.list(1, 1)
+      const { records, total } = await repo.list({ offset: 0, limit: 1 })
       expect(total).toBe(3)
       expect(records).toHaveLength(1)
     })

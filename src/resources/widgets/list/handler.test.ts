@@ -40,7 +40,7 @@ describe('GET /widgets', () => {
 
     it('is paginated', async () => {
       await api.request(`${path}?i=20&n=5`)
-      expect(list).toHaveBeenCalledWith(20, 5)
+      expect(list).toHaveBeenCalledWith({ limit: 5, offset: 20 })
     })
 
     it('returns the records', async () => {

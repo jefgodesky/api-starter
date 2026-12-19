@@ -9,6 +9,12 @@ export type BaseTable = PgTable & {
   updated: PgColumn
 }
 
+export interface ListOptions {
+  offset: number
+  limit: number
+  where: SQL
+}
+
 export interface Page<R> {
   records: R[]
   total: number
@@ -55,13 +61,14 @@ class BaseRepository<T extends BaseTable> {
     return await this.find(eq(this.table.id, id))
   }
 
-  async list (
-    offset: number = 0,
-    limit: number = env.DEFAULT_PAGE_SIZE ?? 10
-  ): Promise<Page<InferSelectModel<T>>> {
+  async list ({
+    where,
+    offset = 0,
+    limit = env.DEFAULT_PAGE_SIZE ?? 10
+  }: Partial<ListOptions> = {}): Promise<Page<InferSelectModel<T>>> {
     const [records, [{ total }]] = await Promise.all([
-      this.db.select().from(this.t).orderBy(...this.stableOrder).offset(offset).limit(limit),
-      this.db.select({ total: count() }).from(this.t)
+      this.db.select().from(this.t).where(where).orderBy(...this.stableOrder).offset(offset).limit(limit),
+      this.db.select({ total: count() }).from(this.t).where(where)
     ])
     return {
       records: records as Array<InferSelectModel<T>>,
