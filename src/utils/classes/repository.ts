@@ -27,8 +27,15 @@ class BaseRepository<T extends BaseTable> {
     protected readonly db: Database
   ) {}
 
-  protected get order (): SQL {
-    return desc(this.table.created)
+  protected get order (): SQL[] {
+    return [desc(this.table.created)]
+  }
+
+  private get stableOrder (): SQL[] {
+    return [
+      ...this.order,
+      desc(this.table.id)
+    ]
   }
 
   private get t (): PgTable {
@@ -47,7 +54,7 @@ class BaseRepository<T extends BaseTable> {
     limit: number = env.DEFAULT_PAGE_SIZE ?? 10
   ): Promise<Page<InferSelectModel<T>>> {
     const [records, [{ total }]] = await Promise.all([
-      this.db.select().from(this.t).orderBy(this.order).offset(offset).limit(limit),
+      this.db.select().from(this.t).orderBy(...this.stableOrder).offset(offset).limit(limit),
       this.db.select({ total: count() }).from(this.t)
     ])
     return {

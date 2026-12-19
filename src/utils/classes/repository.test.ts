@@ -1,5 +1,5 @@
 import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from 'vitest'
-import { sql, eq, asc, desc, type SQL } from 'drizzle-orm'
+import { sql, eq, desc, type SQL } from 'drizzle-orm'
 import { pgTable, varchar, PgDialect } from 'drizzle-orm/pg-core'
 import { generateDrizzleJson, generateMigration } from 'drizzle-kit/api-postgres'
 import { isUUID } from '@revolutionarygamesco/common'
@@ -58,17 +58,17 @@ describe('BaseRepository', () => {
       it('orders by created', async () => {
         const { db, queries } = createMockDB([record], [{ total: 1 }])
         await new BaseRepository(table, db).list(0, 10)
-        expect(getArgs(queries, 'orderBy')).toEqual([desc(table.created)])
+        expect(getArgs(queries, 'orderBy')).toEqual([desc(table.created), desc(table.id)])
       })
 
       it('can be reordered by child classes', async () => {
-        class IDOrderedRepository extends BaseRepository<typeof table> {
-          protected override get order () { return asc(this.table.id) }
+        class UnorderedRepository extends BaseRepository<typeof table> {
+          protected override get order () { return [] }
         }
 
         const { db, queries } = createMockDB([record], [{ total: 1 }])
-        await new IDOrderedRepository(table, db).list(0, 10)
-        expect(getArgs(queries, 'orderBy')).toEqual([asc(table.id)])
+        await new UnorderedRepository(table, db).list(0, 10)
+        expect(getArgs(queries, 'orderBy')).toEqual([desc(table.id)])
       })
 
       it('returns the records for that page and the total', async () => {
