@@ -1,22 +1,19 @@
 import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from 'vitest'
 import { sql, eq, asc, desc, type SQL } from 'drizzle-orm'
-import { pgTable, uuid, char, varchar, timestamp, PgDialect } from 'drizzle-orm/pg-core'
+import { pgTable, varchar, PgDialect } from 'drizzle-orm/pg-core'
 import { generateDrizzleJson, generateMigration } from 'drizzle-kit/api-postgres'
 import { isUUID } from '@revolutionarygamesco/common'
 import createMockDB, { type MockQuery } from '../testing/db.ts'
 import env from '../../env.ts'
 import db from '../../db.ts'
-import BaseRepository from './repository.ts'
+import BaseRepository, { baseTable } from './repository.ts'
 
 const { RUN_INT_TESTS } = env
 
 const tableName = 'repo_test'
 const table = pgTable(tableName, {
-  id: uuid().defaultRandom().primaryKey(),
-  name: varchar({ length: 255 }).notNull(),
-  permissions: char({ length: 2 }).default('64').notNull(),
-  created: timestamp().defaultNow().notNull(),
-  updated: timestamp().defaultNow().notNull()
+  ...baseTable,
+  name: varchar({ length: 255 }).notNull()
 })
 
 const render = (clause: unknown) => new PgDialect().sqlToQuery(clause as SQL)
