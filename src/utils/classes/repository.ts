@@ -1,5 +1,5 @@
 import { eq, count, desc, type InferSelectModel, type InferInsertModel, type SQL } from 'drizzle-orm'
-import { type PgTable, type PgColumn } from 'drizzle-orm/pg-core/index'
+import { uuid, char, timestamp, type PgTable, type PgColumn } from 'drizzle-orm/pg-core/index'
 import { type Database } from '../../db.ts'
 import env from '../../env.ts'
 
@@ -13,6 +13,13 @@ export type BaseTable = PgTable & {
 export interface Page<R> {
   records: R[]
   total: number
+}
+
+export const baseTable = {
+  id: uuid().defaultRandom().primaryKey(),
+  permissions: char({ length: 2 }).default('64').notNull(),
+  created: timestamp().defaultNow().notNull(),
+  updated: timestamp().defaultNow().$onUpdate(() => new Date()).notNull()
 }
 
 class BaseRepository<T extends BaseTable> {

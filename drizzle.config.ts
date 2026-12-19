@@ -8,7 +8,7 @@ if (process.argv.includes('studio') && !env.RUN_STUDIO) {
 
 export default defineConfig({
   out: './src/migrations',
-  schema: './src/resources/**/db.ts',
+  schema: './src/resources/**/db/table.ts',
   dialect: 'postgresql',
   dbCredentials: { url: getDBURL() }
 })

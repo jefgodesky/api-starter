@@ -2,7 +2,7 @@
   "type": "base",
   "version": "10",
   "dialect": "postgres",
-  "id": "dc8de3f4-d5c7-4e0e-baab-047b74483717",
+  "id": "3b783026-14a8-43b2-85d2-e279bda805e1",
   "prevIds": [
     "00000000-0000-0000-0000-000000000000"
   ],
@@ -50,25 +50,12 @@
     {
       "schema": "public",
       "table": "widgets",
-      "name": "name",
-      "type": "varchar(255)",
+      "name": "permissions",
+      "type": "char(2)",
       "typeSchema": null,
       "notNull": true,
       "dimensions": 0,
-      "default": null,
-      "generated": null,
-      "identity": null,
-      "entityType": "columns"
-    },
-    {
-      "schema": "public",
-      "table": "widgets",
-      "name": "description",
-      "type": "text",
-      "typeSchema": null,
-      "notNull": false,
-      "dimensions": 0,
-      "default": null,
+      "default": "'64'",
       "generated": null,
       "identity": null,
       "entityType": "columns"
@@ -95,6 +82,32 @@
       "notNull": true,
       "dimensions": 0,
       "default": "now()",
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "widgets",
+      "name": "name",
+      "type": "varchar(255)",
+      "typeSchema": null,
+      "notNull": true,
+      "dimensions": 0,
+      "default": null,
+      "generated": null,
+      "identity": null,
+      "entityType": "columns"
+    },
+    {
+      "schema": "public",
+      "table": "widgets",
+      "name": "description",
+      "type": "text",
+      "typeSchema": null,
+      "notNull": false,
+      "dimensions": 0,
+      "default": null,
       "generated": null,
       "identity": null,
       "entityType": "columns"
