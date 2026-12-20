@@ -46,3 +46,15 @@ docs:
       200:
         main: >
           Returns a paginated list of all of the widgets available.
+  params:
+    pagination:
+      i: >
+        The index number for where the page should begin. This is a zero-based
+        index, so 0 starts at the first page.
+      n: >
+        The number of records to return. Defaults to {def}. Values greater
+        than {max} are reduced to {max}.
+    sort: >
+      A comma-separated list of fields to sort by, in order of precedence.
+      Prefix a field with `-` to sort it in descending order. You can sort by
+      any of the following fields: {fields}.

@@ -3,12 +3,17 @@ import { StatusCodes } from 'http-status-codes'
 import cacheControl from '../../../middlewares/cache/control.ts'
 import documentResponse from '../../../utils/docs/response.ts'
 import schema from '../schemas.ts'
+import createListQuerySchema from '../../../utils/docs/params/list.ts'
+import WidgetRepository from '../db/repository.ts'
 import t from '../../../utils/strings/intl.ts'
 
 const route = createRoute({
   tags: [t('docs.widgets.name')],
   method: 'get',
   path: '/',
+  request: {
+    query: createListQuerySchema(new WidgetRepository().sortable)
+  },
   middleware: [
     cacheControl()
   ],

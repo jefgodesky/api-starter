@@ -7,6 +7,7 @@ import logger from '../../log.ts'
 import parseVersion from '../version/parse.ts'
 import getRequestId from '../logger/request-id.ts'
 import addBaseMiddleware from '../../middlewares/base.ts'
+import { registerPaginationParams } from '../docs/params/pagination.ts'
 
 export type API = Router
 
@@ -23,6 +24,7 @@ const createAPI = (
   const instance = log ?? logger
   router.use(honoLogLayer({ instance, autoLogging, requestId: getRequestId }))
   addBaseMiddleware(router)
+  registerPaginationParams(router)
   return router
 }
 
