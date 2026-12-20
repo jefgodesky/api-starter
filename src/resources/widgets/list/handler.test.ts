@@ -38,9 +38,9 @@ describe('GET /widgets', () => {
       vi.restoreAllMocks()
     })
 
-    it('is paginated', async () => {
-      await api.request(`${path}?i=20&n=5`)
-      expect(list).toHaveBeenCalledWith({ limit: 5, offset: 20 })
+    it('is sorted and paginated', async () => {
+      await api.request(`${path}?sort=name&i=20&n=5`)
+      expect(list).toHaveBeenCalledWith({ limit: 5, offset: 20, sort: [{ key: 'name', dir: 'asc' }] })
     })
 
     it('returns the records', async () => {
