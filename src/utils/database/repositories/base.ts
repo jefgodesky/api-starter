@@ -1,6 +1,7 @@
-import { count, desc, type InferSelectModel, type InferInsertModel, type SQL } from 'drizzle-orm'
-import { uuid, char, timestamp, type PgTable, type PgColumn } from 'drizzle-orm/pg-core/index'
+import { count, desc, getColumns, type InferSelectModel, type InferInsertModel, type SQL, asc } from 'drizzle-orm'
+import { uuid, timestamp, type PgTable, type PgColumn } from 'drizzle-orm/pg-core/index'
 import { type Database } from '../../../db.ts'
+import { type SortField } from '../../../types.ts'
 import byID from '../predicates/by-id.ts'
 import env from '../../../env.ts'
 
@@ -14,6 +15,7 @@ export interface ListOptions {
   offset: number
   limit: number
   where: SQL
+  sort: SortField[]
 }
 
 export interface Page<R> {
@@ -23,7 +25,6 @@ export interface Page<R> {
 
 export const baseTable = {
   id: uuid().defaultRandom().primaryKey(),
-  permissions: char({ length: 2 }).default('64').notNull(),
   created: timestamp({ withTimezone: true }).defaultNow().notNull(),
   updated: timestamp({ withTimezone: true }).defaultNow().notNull()
 }
@@ -34,15 +35,39 @@ class BaseRepository<T extends BaseTable> {
     protected readonly db: Database
   ) {}
 
+  protected get unsortable (): string[] {
+    return []
+  }
+
+  get sortable (): string[] {
+    return Object.keys(getColumns(this.table))
+      .filter(key => !this.unsortable.includes(key))
+  }
+
   protected get order (): SQL[] {
     return [desc(this.table.created)]
+  }
+
+  private get stabilizeOrder (): SQL {
+    return desc(this.table.id)
   }
 
   private get stableOrder (): SQL[] {
     return [
       ...this.order,
-      desc(this.table.id)
+      this.stabilizeOrder
     ]
+  }
+
+  private orderBy (sort: SortField[] = []): SQL[] {
+    if (sort.length === 0) return this.stableOrder
+    const cols = getColumns(this.table) as Record<string, PgColumn>
+    const order = sort.filter(({ key }) => this.sortable.includes(key))
+      .map(({ key, dir }) => {
+        const fn = dir === 'desc' ? desc : asc
+        return fn(cols[key])
+      })
+    return [...order, this.stabilizeOrder]
   }
 
   private get t (): PgTable {
@@ -64,11 +89,12 @@ class BaseRepository<T extends BaseTable> {
 
   async list ({
     where,
+    sort,
     offset = 0,
     limit = env.DEFAULT_PAGE_SIZE ?? 10
   }: Partial<ListOptions> = {}): Promise<Page<InferSelectModel<T>>> {
     const [records, [{ total }]] = await Promise.all([
-      this.db.select().from(this.t).where(where).orderBy(...this.stableOrder).offset(offset).limit(limit),
+      this.db.select().from(this.t).where(where).orderBy(...this.orderBy(sort)).offset(offset).limit(limit),
       this.db.select({ total: count() }).from(this.t).where(where)
     ])
     return {

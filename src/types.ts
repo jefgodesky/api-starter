@@ -24,3 +24,8 @@ export interface RouterMeta {
 }
 
 export type APIRouteHandler<R extends RouteConfig> = RouteHandler<R, APIEnv & RouteConfigToEnv<R>>
+
+export interface SortField {
+  key: string
+  dir: 'asc' | 'desc'
+}

@@ -1,5 +1,5 @@
 import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from 'vitest'
-import { sql, eq, desc, type SQL } from 'drizzle-orm'
+import { sql, eq, asc, desc, type SQL } from 'drizzle-orm'
 import { pgTable, varchar, PgDialect } from 'drizzle-orm/pg-core'
 import { isUUID } from '@revolutionarygamesco/common'
 import createMockDB, { type MockQuery } from '../../testing/db.ts'
@@ -81,6 +81,13 @@ describe('BaseRepository', () => {
         const where = eq(table.name, 'Test')
         await new BaseRepository(table, db).list({ where })
         expect(getArgs(queries, 'where')).toEqual([where])
+      })
+
+      it('can be sorted', async () => {
+        const { db, queries } = createMockDB([record], [{ total: 1 }])
+        const where = eq(table.name, 'Test')
+        await new BaseRepository(table, db).list({ where, sort: [{ key: 'updated', dir: 'asc' }] })
+        expect(getArgs(queries, 'orderBy')).toEqual([asc(table.updated), desc(table.id)])
       })
 
       it('applies offset and limit', async () => {
