@@ -1,6 +1,7 @@
-import { eq, count, desc, type InferSelectModel, type InferInsertModel, type SQL } from 'drizzle-orm'
+import { count, desc, type InferSelectModel, type InferInsertModel, type SQL } from 'drizzle-orm'
 import { uuid, char, timestamp, type PgTable, type PgColumn } from 'drizzle-orm/pg-core/index'
 import { type Database } from '../../../db.ts'
+import byID from '../predicates/by-id.ts'
 import env from '../../../env.ts'
 
 export type BaseTable = PgTable & {
@@ -58,7 +59,7 @@ class BaseRepository<T extends BaseTable> {
   }
 
   async get (id: string): Promise<InferSelectModel<T> | null> {
-    return await this.find(eq(this.table.id, id))
+    return await this.find(byID(this.table, id))
   }
 
   async list ({
@@ -89,14 +90,14 @@ class BaseRepository<T extends BaseTable> {
   ): Promise<InferSelectModel<T> | null> {
     const [row] = await this.db.update(this.t)
       .set(values)
-      .where(eq(this.table.id, id))
+      .where(byID(this.table, id))
       .returning()
     return row as InferSelectModel<T> ?? null
   }
 
   async delete (id: string): Promise<boolean> {
     const row = await this.db.delete(this.t)
-      .where(eq(this.table.id, id))
+      .where(byID(this.table, id))
       .returning({ id: this.table.id })
     return row.length > 0
   }
