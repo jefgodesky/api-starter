@@ -2,11 +2,11 @@ import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from
 import { sql, eq, desc, type SQL } from 'drizzle-orm'
 import { pgTable, varchar, PgDialect } from 'drizzle-orm/pg-core'
 import { isUUID } from '@revolutionarygamesco/common'
-import createMockDB, { type MockQuery } from '../testing/db.ts'
-import createTestDBTable from '../testing/db-table.ts'
-import env from '../../env.ts'
-import db from '../../db.ts'
-import BaseRepository, { baseTable } from './repository.ts'
+import createMockDB, { type MockQuery } from '../../testing/db.ts'
+import createTestDBTable from '../../testing/db-table.ts'
+import env from '../../../env.ts'
+import db from '../../../db.ts'
+import BaseRepository, { baseTable } from './base.ts'
 
 const { RUN_INT_TESTS } = env
 

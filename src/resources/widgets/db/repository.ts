@@ -1,4 +1,4 @@
-import BaseRepository from '../../../utils/classes/repository.ts'
+import BaseRepository from '../../../utils/database/repositories/base.ts'
 import table from './table.ts'
 import db, { type Database } from '../../../db.ts'
 

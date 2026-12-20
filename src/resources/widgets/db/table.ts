@@ -1,5 +1,5 @@
 import { pgTable, varchar, text } from 'drizzle-orm/pg-core/index'
-import { baseTable } from '../../../utils/classes/repository.ts'
+import { baseTable } from '../../../utils/database/repositories/base.ts'
 
 const table = pgTable('widgets', {
   ...baseTable,

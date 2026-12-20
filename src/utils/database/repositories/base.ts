@@ -1,7 +1,7 @@
 import { eq, count, desc, type InferSelectModel, type InferInsertModel, type SQL } from 'drizzle-orm'
 import { uuid, char, timestamp, type PgTable, type PgColumn } from 'drizzle-orm/pg-core/index'
-import { type Database } from '../../db.ts'
-import env from '../../env.ts'
+import { type Database } from '../../../db.ts'
+import env from '../../../env.ts'
 
 export type BaseTable = PgTable & {
   id: PgColumn
