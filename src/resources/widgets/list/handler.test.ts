@@ -25,8 +25,8 @@ describe('GET /widgets', () => {
     const now = new Date()
     let list: ReturnType<typeof vi.spyOn>
     const records = [
-      { id: crypto.randomUUID(), name: 'A', description: 'A', permissions: '64', created: now, updated: now },
-      { id: crypto.randomUUID(), name: 'B', description: null, permissions: '64', created: now, updated: now }
+      { id: crypto.randomUUID(), name: 'A', description: 'A', created: now, updated: now },
+      { id: crypto.randomUUID(), name: 'B', description: null, created: now, updated: now }
     ]
 
     beforeEach(() => {
