@@ -18,7 +18,7 @@ const route = createRoute({
     cacheControl()
   ],
   responses: {
-    ...documentResponse(StatusCodes.OK, t('docs.widgets.get.200.main'), schema)
+    ...documentResponse(StatusCodes.OK, t('docs.widgets.list.200.main'), schema)
   }
 })
 

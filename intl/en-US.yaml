@@ -42,7 +42,7 @@ docs:
           [MDN documentation on the Link header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Link).
   widgets:
     name: Widgets
-    get:
+    list:
       200:
         main: >
           Returns a paginated list of all of the widgets available.
