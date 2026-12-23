@@ -70,7 +70,7 @@ class BaseRepository<T extends BaseTable> {
     return [...order, this.stabilizeOrder]
   }
 
-  private get t (): PgTable {
+  protected get t (): PgTable {
     return this.table as PgTable
   }
 
