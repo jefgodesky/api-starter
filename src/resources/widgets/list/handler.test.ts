@@ -50,7 +50,7 @@ describe('GET /widgets', () => {
     })
   })
 
-  describe.runIf(RUN_INT_TESTS)('integration tests (test database)', () => {
+  describe.runIf(RUN_INT_TESTS)('Against a test database', () => {
     let repo: WidgetRepository
     let id: string
 

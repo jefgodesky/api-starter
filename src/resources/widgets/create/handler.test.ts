@@ -1,0 +1,58 @@
+import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from 'vitest'
+import { type API } from '../../../utils/routers/api.ts'
+import { StatusCodes } from 'http-status-codes'
+import createTestAPI from '../../../utils/testing/api.ts'
+import versionPath from '../../../utils/version/path.ts'
+import WidgetRepository, { type WidgetRecord } from '../db/repository.ts'
+import env from '../../../env.ts'
+import db from '../../../db.ts'
+import route from './route.ts'
+import handler from './handler.ts'
+
+const { RUN_INT_TESTS } = env
+
+describe('POST /widgets', () => {
+  let api: API
+  const path = versionPath('/')
+
+  beforeEach(() => {
+    const test = createTestAPI()
+    api = test.api
+    api.openapi(route, handler)
+  })
+
+  describe.runIf(RUN_INT_TESTS)('Against a test database', () => {
+    let repo: WidgetRepository
+    let id: string = ''
+
+    beforeAll(() => {
+      repo = new WidgetRepository()
+    })
+
+    afterEach(async () => {
+      if (id.length > 0) await repo.delete(id)
+    })
+
+    afterAll(async () => {
+      await db.$client.end()
+    })
+
+    it('creates a record', async () => {
+      const name = 'Test'
+      const description = 'Test description'
+      const res = await api.request(path, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name, description })
+      })
+
+      const record = await res.json() as WidgetRecord
+      id = record.id
+
+      expect(res.status).toBe(StatusCodes.OK)
+      expect(typeof record.id).toBe('string')
+      expect(record.name).toBe(name)
+      expect(record.description).toBe(description)
+    })
+  })
+})

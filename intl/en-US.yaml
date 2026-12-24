@@ -42,6 +42,10 @@ docs:
           [MDN documentation on the Link header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Link).
   widgets:
     name: Widgets
+    create:
+      200:
+        main: >
+          Create a new widget.
     list:
       200:
         main: >
