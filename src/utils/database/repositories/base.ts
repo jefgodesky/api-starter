@@ -26,8 +26,12 @@ export interface Page<R> {
 export const baseTable = {
   id: uuid().defaultRandom().primaryKey(),
   created: timestamp({ withTimezone: true }).defaultNow().notNull(),
-  updated: timestamp({ withTimezone: true }).defaultNow().notNull()
+  updated: timestamp({ withTimezone: true }).defaultNow().notNull().$onUpdate(() => new Date())
 }
+
+export const serverManagedColumns = Object.fromEntries(
+  Object.keys(baseTable).map(key => [key, true])
+) as { readonly [K in keyof typeof baseTable]: true }
 
 class BaseRepository<T extends BaseTable> {
   constructor (

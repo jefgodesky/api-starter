@@ -54,5 +54,28 @@ describe('POST /widgets', () => {
       expect(record.name).toBe(name)
       expect(record.description).toBe(description)
     })
+
+    it('won’t let you set ID, created, or updated', async () => {
+      const nope = {
+        id: crypto.randomUUID(),
+        created: '2000-01-01T00:00:00.000Z',
+        updated: '2000-01-01T00:00:00.000Z'
+      }
+
+      const res = await api.request(path, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ name: 'Test', ...nope })
+      })
+
+      const record = await res.json() as WidgetRecord
+      id = record.id
+      const { created, updated } = record
+
+      expect(res.status).toBe(StatusCodes.OK)
+      expect(id).not.toBe(nope.id)
+      expect(created).not.toBe(nope.created)
+      expect(updated).not.toBe(nope.updated)
+    })
   })
 })
