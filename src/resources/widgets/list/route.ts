@@ -1,8 +1,9 @@
+import { z } from '@hono/zod-openapi'
 import { createRoute } from '@hono/zod-openapi'
 import { StatusCodes } from 'http-status-codes'
 import cacheControl from '../../../middlewares/cache/control.ts'
 import documentResponse from '../../../utils/docs/response.ts'
-import schema from '../schemas.ts'
+import { select as schema } from '../schemas.ts'
 import createListQuerySchema from '../../../utils/docs/params/list.ts'
 import WidgetRepository from '../db/repository.ts'
 import t from '../../../utils/strings/intl.ts'
@@ -18,7 +19,7 @@ const route = createRoute({
     cacheControl()
   ],
   responses: {
-    ...documentResponse(StatusCodes.OK, t('docs.widgets.list.200.main'), schema)
+    ...documentResponse(StatusCodes.OK, t('docs.widgets.list.200.main'), z.array(schema))
   }
 })
 

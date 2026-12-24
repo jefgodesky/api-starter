@@ -1,8 +1,6 @@
-import { z } from '@hono/zod-openapi'
+import { createInsertSchema, createSelectSchema, createUpdateSchema } from 'drizzle-orm/zod'
+import table from './db/table.ts'
 
-const schema = z.object({
-  name: z.string().max(255),
-  description: z.string()
-})
-
-export default schema
+export const select = createSelectSchema(table)
+export const insert = createInsertSchema(table)
+export const update = createUpdateSchema(table)
