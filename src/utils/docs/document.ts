@@ -18,6 +18,7 @@ const document = (api: API): void => {
     url: versionPath('/openapi.json'),
     theme: 'bluePlanet',
     layout: 'modern',
+    orderSchemaPropertiesBy: 'preserve',
     agent: { disabled: true }
   })))
 }
