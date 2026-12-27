@@ -13,11 +13,11 @@ const route = createRoute({
     cacheControl()
   ],
   responses: {
-    ...documentResponse(StatusCodes.OK, t('docs.root.get.200.main'), schema,
-      z.looseObject({
+    ...documentResponse(StatusCodes.OK, t('docs.root.get.200.main'), schema, {
+      headers: z.looseObject({
         Link: z.string().describe(t('docs.root.get.200.link'))
       })
-    )
+    })
   }
 })
 

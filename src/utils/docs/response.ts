@@ -18,16 +18,22 @@ const documentResponse = <
   status: number,
   description: string,
   schema: S,
-  headers?: H,
-  mimeType: string = 'application/json'
-): ResponseDocumentation<S, H> => ({
-  [status as ContentfulStatusCode]: {
-    description,
-    content: {
-      [mimeType]: { schema }
-    },
-    ...(headers === undefined ? {} : { headers })
-  }
-}) as ResponseDocumentation<S, H>
+  options: {
+    headers?: H,
+    mimeType?: string
+  } = {}
+): ResponseDocumentation<S, H> => {
+  const { headers, mimeType } = options
+  const mime = mimeType ?? 'application/json'
+  return {
+    [status as ContentfulStatusCode]: {
+      description,
+      content: {
+        [mime]: { schema }
+      },
+      ...(headers === undefined ? {} : { headers })
+    }
+  } as ResponseDocumentation<S, H>
+}
 
 export default documentResponse
