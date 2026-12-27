@@ -43,6 +43,10 @@ docs:
   widgets:
     name: Widgets
     create:
+      request:
+        body: >
+          Provide a name and description for the widget that you’d like
+          to create.
       200:
         main: >
           Create a new widget.
