@@ -5,6 +5,7 @@ import { StatusCodes } from 'http-status-codes'
 const statusCodes: Record<string, ContentfulStatusCode> = {
   notFound: StatusCodes.NOT_FOUND,
   forbidden: StatusCodes.FORBIDDEN,
+  contentType: StatusCodes.UNSUPPORTED_MEDIA_TYPE,
   validation: StatusCodes.UNPROCESSABLE_ENTITY,
   other: StatusCodes.INTERNAL_SERVER_ERROR
 }

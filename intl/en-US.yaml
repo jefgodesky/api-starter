@@ -14,6 +14,9 @@ errors:
     unauthorized:
       title: "Forbidden"
       detail: "You do not have permission to access the content at {context.req.path}."
+    contentType:
+      title: "Unsupported Media Type"
+      detail: "The `Content-Type` header is missing or incorrect. See the API documentation for the correct value (link in the `Link` header)."
     validation:
       title: "Validation failed"
       detail: "The submitted data could not be validated. See the API documentation for the format needed for this request (link in the `Link` header)."

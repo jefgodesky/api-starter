@@ -4,10 +4,15 @@ import { StatusCodes } from 'http-status-codes'
 import createError from '../../utils/errors/create.ts'
 import createErrorResponse from '../../utils/errors/response.ts'
 
+const keys: Partial<Record<number, string>> = {
+  [StatusCodes.UNSUPPORTED_MEDIA_TYPE]: 'contentType'
+}
+
 const onError: ErrorHandler = (err, c) => {
-  const x = err instanceof HTTPException
+  const key = err instanceof HTTPException && err.status in keys ? keys[err.status] as string : err.message
+  const x = err instanceof HTTPException && !key
     ? err
-    : createError(err.message, { context: c })
+    : createError(key, { context: c })
   if (x.status === StatusCodes.INTERNAL_SERVER_ERROR) c.var.logger.withError(err).error('Unhandled error')
   return c.json(createErrorResponse(x), x.status, {
     'Content-Type': 'application/problem+json'
