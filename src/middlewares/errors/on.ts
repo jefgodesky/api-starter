@@ -5,6 +5,8 @@ import createError from '../../utils/errors/create.ts'
 import createErrorResponse from '../../utils/errors/response.ts'
 import isNotUniqueError from '../../utils/database/is-not-unique-error.ts'
 
+export const ProblemContentType = 'application/problem+json'
+
 const keys: Partial<Record<number, string>> = {
   [StatusCodes.UNSUPPORTED_MEDIA_TYPE]: 'contentType'
 }
@@ -24,7 +26,7 @@ const onError: ErrorHandler = (err, context) => {
 
   if (x.status === StatusCodes.INTERNAL_SERVER_ERROR) context.var.logger.withError(err).error('Unhandled error')
   return context.json(createErrorResponse(x), x.status, {
-    'Content-Type': 'application/problem+json'
+    'Content-Type': ProblemContentType
   })
 }
 

@@ -7,7 +7,7 @@ export type ResponseDocumentation<
 > = Record<ContentfulStatusCode, {
   description: string
   content: {
-    [mime: string]: { schema: S }
+    [mime: string]: { schema: S, example?: unknown }
   }
 } & (H extends z.ZodType ? { headers: H } : {})>
 
@@ -20,16 +20,17 @@ const documentResponse = <
   schema: S,
   options: {
     headers?: H,
-    mimeType?: string
+    mimeType?: string,
+    example?: unknown
   } = {}
 ): ResponseDocumentation<S, H> => {
-  const { headers, mimeType } = options
+  const { headers, mimeType, example } = options
   const mime = mimeType ?? 'application/json'
   return {
     [status as ContentfulStatusCode]: {
       description,
       content: {
-        [mime]: { schema }
+        [mime]: example === undefined ? { schema } : { schema, example }
       },
       ...(headers === undefined ? {} : { headers })
     }

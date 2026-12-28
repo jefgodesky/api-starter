@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { StatusCodes } from 'http-status-codes'
+import { ProblemContentType } from './on.ts'
 import createTestAPI from '../../utils/testing/api.ts'
 import versionPath from '../../utils/version/path.ts'
 import t from '../../utils/strings/intl.ts'
@@ -23,7 +24,7 @@ describe('onError', () => {
     const { title, detail, instance } = await res.json()
 
     expect(res.status).toBe(StatusCodes.FORBIDDEN)
-    expectHeader(res, 'Content-Type', 'application/problem+json')
+    expectHeader(res, 'Content-Type', ProblemContentType)
     expect(title).toBe(t('errors.http.forbidden.title', data).trim())
     expect(detail).toBe(t('errors.http.forbidden.detail', data).trim())
     expect(instance).toBe(errorPath)
@@ -39,7 +40,7 @@ describe('onError', () => {
     const { title, detail, instance } = await res.json()
 
     expect(res.status).toBe(StatusCodes.INTERNAL_SERVER_ERROR)
-    expectHeader(res, 'Content-Type', 'application/problem+json')
+    expectHeader(res, 'Content-Type', ProblemContentType)
     expect(title).toBe(t('errors.http.other.title', data).trim())
     expect(detail).toBe(t('errors.http.other.detail', data).trim())
     expect(instance).toBe(errorPath)
