@@ -38,12 +38,13 @@ describe('POST /widgets', () => {
     })
 
     it('creates a record', async () => {
-      const name = 'Test'
+      const title = 'Test'
+      const slug = 'test-slug'
       const description = 'Test description'
       const res = await api.request(path, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ name, description })
+        body: JSON.stringify({ title, slug, description })
       })
 
       const record = await res.json() as WidgetRecord
@@ -51,7 +52,8 @@ describe('POST /widgets', () => {
 
       expect(res.status).toBe(StatusCodes.OK)
       expect(typeof record.id).toBe('string')
-      expect(record.name).toBe(name)
+      expect(record.title).toBe(title)
+      expect(record.slug).toBe(slug)
       expect(record.description).toBe(description)
     })
 

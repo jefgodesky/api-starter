@@ -25,8 +25,8 @@ describe('GET /widgets', () => {
     const now = new Date()
     let list: ReturnType<typeof vi.spyOn>
     const records = [
-      { id: crypto.randomUUID(), name: 'A', description: 'A', created: now, updated: now },
-      { id: crypto.randomUUID(), name: 'B', description: null, created: now, updated: now }
+      { id: crypto.randomUUID(), title: 'A', slug: 'a', description: 'A', created: now, updated: now },
+      { id: crypto.randomUUID(), title: 'B', slug: 'b', description: null, created: now, updated: now }
     ]
 
     beforeEach(() => {
@@ -39,8 +39,8 @@ describe('GET /widgets', () => {
     })
 
     it('is sorted and paginated', async () => {
-      await api.request(`${path}?sort=name&i=20&n=5`)
-      expect(list).toHaveBeenCalledWith({ limit: 5, offset: 20, sort: [{ key: 'name', dir: 'asc' }] })
+      await api.request(`${path}?sort=title&i=20&n=5`)
+      expect(list).toHaveBeenCalledWith({ limit: 5, offset: 20, sort: [{ key: 'title', dir: 'asc' }] })
     })
 
     it('returns the records', async () => {
@@ -59,7 +59,7 @@ describe('GET /widgets', () => {
     })
 
     beforeEach(async () => {
-      const record = await repo.create({ name: `Test Record ${crypto.randomUUID()}`, description: 'Test' })
+      const record = await repo.create({ title: `Test Record ${crypto.randomUUID()}`, description: 'Test' })
       id = record.id
     })
 

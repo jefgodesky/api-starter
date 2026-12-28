@@ -2,7 +2,7 @@
   "type": "diff",
   "version": "10",
   "dialect": "postgres",
-  "id": "76da8b1a-0817-4691-8cb6-9c94573bc2ab",
+  "id": "650feb03-6d54-459a-ba9a-78908673b66e",
   "prevIds": [
     "1a4e6461-b30d-4b35-b393-93f6146dc713"
   ],
@@ -20,7 +20,8 @@
         "e|tbl|public.widgets",
         "n|rel|public.widgets",
         "n|type|public.widgets",
-        "n|rel|public.widgets_pkey"
+        "n|rel|public.widgets_pkey",
+        "n|rel|public.widgets_slug_key"
       ],
       "reads": [
         "n|sch|public"
@@ -48,22 +49,6 @@
         "notNull": true,
         "dimensions": 0,
         "default": "gen_random_uuid()",
-        "generated": null,
-        "identity": null,
-        "entityType": "columns"
-      }
-    },
-    {
-      "op": "create",
-      "row": {
-        "schema": "public",
-        "table": "widgets",
-        "name": "permissions",
-        "type": "char(2)",
-        "typeSchema": null,
-        "notNull": true,
-        "dimensions": 0,
-        "default": "'64'",
         "generated": null,
         "identity": null,
         "entityType": "columns"
@@ -106,10 +91,26 @@
       "row": {
         "schema": "public",
         "table": "widgets",
-        "name": "name",
+        "name": "title",
         "type": "varchar(255)",
         "typeSchema": null,
         "notNull": true,
+        "dimensions": 0,
+        "default": "'Untitled'",
+        "generated": null,
+        "identity": null,
+        "entityType": "columns"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "widgets",
+        "name": "slug",
+        "type": "varchar(255)",
+        "typeSchema": null,
+        "notNull": false,
         "dimensions": 0,
         "default": null,
         "generated": null,
@@ -144,6 +145,20 @@
         ],
         "nameExplicit": false,
         "entityType": "pks"
+      }
+    },
+    {
+      "op": "create",
+      "row": {
+        "schema": "public",
+        "table": "widgets",
+        "name": "widgets_slug_key",
+        "nameExplicit": false,
+        "columns": [
+          "slug"
+        ],
+        "nullsNotDistinct": false,
+        "entityType": "uniques"
       }
     }
   ]

@@ -1,9 +1,8 @@
-import { pgTable, varchar, text } from 'drizzle-orm/pg-core/index'
-import { baseTable } from '../../../utils/database/repositories/base.ts'
+import { pgTable, text } from 'drizzle-orm/pg-core/index'
+import { sluggerTable } from '../../../utils/database/repositories/slugger.ts'
 
 const table = pgTable('widgets', {
-  ...baseTable,
-  name: varchar({ length: 255 }).notNull(),
+  ...sluggerTable,
   description: text()
 })
 
