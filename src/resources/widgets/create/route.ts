@@ -1,6 +1,6 @@
 import { createRoute } from '@hono/zod-openapi'
 import { StatusCodes } from 'http-status-codes'
-import { ErrorSchema } from '../../../utils/errors/response.ts'
+import { ErrorSchema } from '../../../utils/errors/schemas.ts'
 import documentRequest from '../../../utils/docs/request.ts'
 import documentResponse from '../../../utils/docs/response.ts'
 import { insert, select } from '../schemas.ts'

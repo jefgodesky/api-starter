@@ -25,6 +25,11 @@ errors:
       detail: "Something has gone wrong. It’s probably a problem with the API, not your request."
 docs:
   schemas:
+    errors:
+      title: "A short, human-readable summary of the problem."
+      detail: "A more detailed explanation of the problem (but still written for humans)."
+      status: "The HTTP status associated with this error. This should match the actual HTTP status returned; if not, trust the HTTP status over this field."
+      instance: "The URI where the problem occurred."
     issue:
       target: "The part of the request where the issue arose."
       pointer: >

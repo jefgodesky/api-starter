@@ -1,19 +1,8 @@
-import { z } from '@hono/zod-openapi'
 import { HTTPException } from 'hono/http-exception'
 import { getNestedValue, isString } from '@revolutionarygamesco/common'
+import { type ErrorResponse } from './schemas.ts'
 import getErrorCause from './cause.ts'
 import t from '../strings/intl.ts'
-
-export const ErrorSchema = z.object({
-  title: z.string(),
-  status: z.number().int()
-    .min(100, t('errors.http.status.min'))
-    .max(599, t('errors.http.status.max')),
-  detail: z.string(),
-  instance: z.string().optional()
-})
-
-export type ErrorResponse = z.infer<typeof ErrorSchema>
 
 const createErrorResponse = (
   err: HTTPException
