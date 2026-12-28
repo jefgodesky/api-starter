@@ -1,12 +1,13 @@
 import { HTTPException } from 'hono/http-exception'
 import { getNestedValue, isString } from '@revolutionarygamesco/common'
-import { type ErrorResponse } from './schemas.ts'
+import { type ErrorResponse, type ValidationErrorResponse } from './schemas.ts'
+import { ValidationCauseSchema } from './validation/schemas.ts'
 import getErrorCause from './cause.ts'
 import t from '../strings/intl.ts'
 
 const createErrorResponse = (
   err: HTTPException
-): ErrorResponse => {
+): ErrorResponse | ValidationErrorResponse => {
   const prefix = `errors.http.${err.message}`
   const cause = getErrorCause(err)
   const title = t(`${prefix}.title`, cause)
@@ -16,9 +17,11 @@ const createErrorResponse = (
   const instance = isString(path) ? path : null
 
   const base = { title, detail, status: err.status }
-  return instance
-    ? { ...base, instance }
-    : base
+  const withInstance = instance ? { ...base, instance } : base
+  const validation = ValidationCauseSchema.safeParse(cause)
+  return validation.success
+    ? { ...withInstance, issues: validation.data.issues }
+    : withInstance
 }
 
 export default createErrorResponse

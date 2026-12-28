@@ -9,10 +9,10 @@ const keys: Partial<Record<number, string>> = {
 }
 
 const onError: ErrorHandler = (err, c) => {
-  const key = err instanceof HTTPException && err.status in keys ? keys[err.status] as string : err.message
-  const x = err instanceof HTTPException && !key
+  const mapped = err instanceof HTTPException ? keys[err.status] : undefined
+  const x = err instanceof HTTPException && !mapped
     ? err
-    : createError(key, { context: c })
+    : createError(mapped ?? err.message, { context: c })
   if (x.status === StatusCodes.INTERNAL_SERVER_ERROR) c.var.logger.withError(err).error('Unhandled error')
   return c.json(createErrorResponse(x), x.status, {
     'Content-Type': 'application/problem+json'
