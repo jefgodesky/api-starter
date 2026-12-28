@@ -1,5 +1,6 @@
 import { createRoute } from '@hono/zod-openapi'
 import { StatusCodes } from 'http-status-codes'
+import { ErrorSchema } from '../../../utils/errors/response.ts'
 import documentRequest from '../../../utils/docs/request.ts'
 import documentResponse from '../../../utils/docs/response.ts'
 import { insert, select } from '../schemas.ts'
@@ -13,7 +14,8 @@ const route = createRoute({
     body: documentRequest(t('docs.widgets.create.request.body'), insert, { required: true })
   },
   responses: {
-    ...documentResponse(StatusCodes.OK, t('docs.widgets.create.200.main'), select)
+    ...documentResponse(StatusCodes.OK, t('docs.widgets.create.200.main'), select),
+    ...documentResponse(StatusCodes.UNPROCESSABLE_ENTITY, t('docs.widgets.create.422.main'), ErrorSchema)
   }
 })
 

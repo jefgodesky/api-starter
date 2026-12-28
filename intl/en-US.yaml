@@ -14,6 +14,9 @@ errors:
     unauthorized:
       title: "Forbidden"
       detail: "You do not have permission to access the content at {context.req.path}."
+    validation:
+      title: "Validation failed"
+      detail: "The submitted data could not be validated. See the API documentation for the format needed for this request (link in the `Link` header)."
     other:
       title: "Internal Server Error"
       detail: "Something has gone wrong. It’s probably a problem with the API, not your request."
@@ -50,6 +53,10 @@ docs:
       200:
         main: >
           Create a new widget.
+      422:
+        main: >
+          The widget could not be created because the data provided could not
+          be validated. The JSON body describes the error(s) encountered.
     list:
       200:
         main: >
