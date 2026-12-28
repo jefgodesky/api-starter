@@ -79,5 +79,16 @@ describe('POST /widgets', () => {
       expect(created).not.toBe(nope.created)
       expect(updated).not.toBe(nope.updated)
     })
+
+    it('returns 409 if you try to submit a duplicate slug', async () => {
+      const existing = await repo.create({ title: 'Existing', slug: 'test', description: 'Existing widget' })
+      id = existing.id
+      const res = await api.request(path, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ title: 'Test', slug: 'test', description: 'New widget.' })
+      })
+      expect(res.status).toBe(StatusCodes.CONFLICT)
+    })
   })
 })

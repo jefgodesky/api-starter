@@ -14,6 +14,9 @@ errors:
     unauthorized:
       title: "Forbidden"
       detail: "You do not have permission to access the content at {context.req.path}."
+    conflict:
+      title: "Conflict"
+      detail: "Your request conflicts with an existing record. Check for uniqueness in the fields that require them, like slugs and IDs."
     contentType:
       title: "Unsupported Media Type"
       detail: "The `Content-Type` header is missing or incorrect. See the API documentation for the correct value (link in the `Link` header)."
@@ -62,6 +65,10 @@ docs:
       200:
         main: >
           Create a new widget.
+      409:
+        main: >
+          The widget could not be created because another widget already
+          uses the requested slug.
       422:
         main: >
           The widget could not be created because the data provided could not

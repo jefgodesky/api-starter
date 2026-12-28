@@ -29,6 +29,11 @@ describe('onError', () => {
     expect(instance).toBe(errorPath)
   })
 
+  it('handles conflict errors', async () => {
+    const { res } = await runError('conflict')
+    expect(res.status).toBe(StatusCodes.CONFLICT)
+  })
+
   it('maps unknown to internal server errors', async () => {
     const { res } = await runError('WTF is this?')
     const { title, detail, instance } = await res.json()
