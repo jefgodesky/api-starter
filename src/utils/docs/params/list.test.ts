@@ -17,13 +17,13 @@ describe('createListQuerySchema', () => {
     return doc.paths['/']?.get?.parameters
   }
 
-  it('references the shared pagination parameters', () => {
+  it('registers pagination parameters', () => {
     const params = getParameters()
     expect(params).toContainEqual({ $ref: '#/components/parameters/PageOffset' })
     expect(params).toContainEqual({ $ref: '#/components/parameters/PageSize' })
   })
 
-  it('documents sort as a comma-separated list of the sortable fields', () => {
+  it('registers sort as a comma-separated list of sortable fields', () => {
     expect(getParameters()).toContainEqual(expect.objectContaining({
       name: 'sort',
       in: 'query',

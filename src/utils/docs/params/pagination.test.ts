@@ -7,7 +7,7 @@ describe('PaginationQuerySchema', () => {
     expect(PaginationQuerySchema.parse({})).toEqual({})
   })
 
-  it('parses numeric strings', () => {
+  it('parses numbers', () => {
     expect(PaginationQuerySchema.parse({ i: '20', n: '5' })).toEqual({ i: 20, n: 5 })
   })
 
