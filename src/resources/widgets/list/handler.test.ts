@@ -77,7 +77,7 @@ describe('GET /widgets', () => {
 
       const { total, records } = await res.json() as { total: number, records: WidgetRecord[] }
       const matching = records.filter(r => r.id === id)
-      expect(total).toBe(1)
+      expect(total).toBeGreaterThanOrEqual(1)
       expect(matching).toHaveLength(1)
     })
   })

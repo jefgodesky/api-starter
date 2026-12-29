@@ -2,12 +2,15 @@ import createRouter from '../../utils/routers/router.ts'
 
 import createRoute from './create/route.ts'
 import listRoute from './list/route.ts'
+import getRoute from './get/route.ts'
 
 import createHandler from './create/handler.ts'
 import listHandler from './list/handler.ts'
+import getHandler from './get/handler.ts'
 
 const widgets = createRouter('widgets')
 widgets.router.openapi(createRoute, createHandler)
 widgets.router.openapi(listRoute, listHandler)
+widgets.router.openapi(getRoute, getHandler)
 
 export default widgets

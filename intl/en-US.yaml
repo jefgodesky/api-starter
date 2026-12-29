@@ -97,6 +97,13 @@ docs:
       200:
         main: >
           Returns a paginated list of all of the widgets available.
+    get:
+      200:
+        main: >
+          Returns the requested widget.
+      404:
+        main: >
+          No widget could be found with the requested ID or slug.
   params:
     ref: A UUID or slug that identifies the item.
     pagination:
