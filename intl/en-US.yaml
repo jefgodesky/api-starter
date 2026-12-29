@@ -104,6 +104,25 @@ docs:
       404:
         main: >
           No widget could be found with the requested ID or slug.
+    update:
+      request:
+        body: >
+          The updates you wish to make. If you don’t include a field, its value
+          will remain unchanged. Update a value to `null` to remove it.
+      200:
+        main: >
+          The widget has been updated.
+      404:
+        main: >
+          No widget could be found with the ID or slug provided in the path.
+      409:
+        main: >
+          The widget could not be updated because another widget already uses
+          the requested slug.
+      422:
+        main: >
+          The widget could not be updated because the data provided could not
+          be validated. The JSON body describes the error(s) encountered.
   params:
     ref: A UUID or slug that identifies the item.
     pagination:
