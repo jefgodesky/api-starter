@@ -32,7 +32,7 @@ describe('PATCH /widgets/{id}', () => {
 
     const patch = async (
       body: Record<string, unknown>
-    )=> await api.request(path, {
+    ) => await api.request(path, {
       method: 'PATCH',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(body)
@@ -66,7 +66,7 @@ describe('PATCH /widgets/{id}', () => {
     })
 
     it('returns 409 if the slug is already in use', async () => {
-      update.mockRejectedValue(new Error('Failed query', { cause: { code: '23505'} }))
+      update.mockRejectedValue(new Error('Failed query', { cause: { code: '23505' } }))
       const res = await patch({ slug: 'in-use' })
       expect(res.status).toBe(StatusCodes.CONFLICT)
     })

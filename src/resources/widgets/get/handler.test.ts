@@ -13,7 +13,6 @@ const { RUN_INT_TESTS } = env
 
 describe('GET /widgets/{id}', () => {
   let api: API
-  let path = versionPath('/')
 
   beforeEach(() => {
     const test = createTestAPI()
@@ -53,6 +52,7 @@ describe('GET /widgets/{id}', () => {
   describe.runIf(RUN_INT_TESTS)('Against a test database', () => {
     let repo: WidgetRepository
     let id: string
+    let path: string
     let expected: string = 'failed to load record'
 
     beforeAll(() => {

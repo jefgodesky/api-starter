@@ -94,7 +94,7 @@ describe('POST /widgets', () => {
 
     it.each([
       ['an empty string for title', { title: '' }],
-      ['a title that’s too long', { title: 'Well, Prince, so Genoa and Lucca are now just family estates of the Buonapartes. But I warn you, if you don’t tell me that this means war, if you still try to defend the infamies and horrors perpetrated by that Antichrist—I really believe he is Antichrist—I will have nothing more to do with you and you are no longer my friend, no longer my ‘faithful slave,’ as you call yourself! But how do you do? I see I have frightened you—sit down and tell me all the news.' }],
+      ['a title that’s too long', { title: 'a'.repeat(256) }],
       ['an empty string for description', { description: '' }]
     ] as Array<[string, Record<string, string>]>)('rejects %s', async (_desc, input) => {
       const body = JSON.stringify({ ...basicInput, ...input })
