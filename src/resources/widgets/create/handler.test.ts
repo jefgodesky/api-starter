@@ -24,6 +24,7 @@ describe('POST /widgets', () => {
   describe.runIf(RUN_INT_TESTS)('Against a test database', () => {
     let repo: WidgetRepository
     let id: string = ''
+    const basicInput = { title: 'Test', slug: 'test', description: 'New widget.' }
     const base = {
       method: 'POST',
       headers: { 'content-type': 'application/json' }
@@ -42,13 +43,11 @@ describe('POST /widgets', () => {
     })
 
     it('creates a record', async () => {
-      const title = 'Test'
-      const slug = 'test-slug'
-      const description = 'Test description'
+      const { title, slug, description } = basicInput
       const res = await api.request(path, {
         method: 'POST',
         headers: { 'content-type': 'application/json' },
-        body: JSON.stringify({ title, slug, description })
+        body: JSON.stringify(basicInput)
       })
 
       const record = await res.json() as WidgetRecord
@@ -70,7 +69,7 @@ describe('POST /widgets', () => {
 
       const res = await api.request(path, {
         ...base,
-        body: JSON.stringify({ name: 'Test', ...nope })
+        body: JSON.stringify({ ...basicInput, ...nope })
       })
 
       const record = await res.json() as WidgetRecord
@@ -84,28 +83,22 @@ describe('POST /widgets', () => {
     })
 
     it('returns 409 if you try to submit a duplicate slug', async () => {
-      const existing = await repo.create({ title: 'Existing', slug: 'test', description: 'Existing widget' })
+      const existing = await repo.create(basicInput)
       id = existing.id
       const res = await api.request(path, {
         ...base,
-        body: JSON.stringify({ title: 'Test', slug: 'test', description: 'New widget.' })
+        body: JSON.stringify(basicInput)
       })
       expect(res.status).toBe(StatusCodes.CONFLICT)
     })
 
-    it('rejects an empty string for title', async () => {
-      const res = await api.request(path, {
-        ...base,
-        body: JSON.stringify({ title: '', slug: 'test', description: 'New widget.' })
-      })
-      expect(res.status).toBe(StatusCodes.UNPROCESSABLE_ENTITY)
-    })
-
-    it('rejects an empty string for description', async () => {
-      const res = await api.request(path, {
-        ...base,
-        body: JSON.stringify({ title: 'Test', slug: 'test', description: '' })
-      })
+    it.each([
+      ['an empty string for title', { title: '' }],
+      ['a title that’s too long', { title: 'Well, Prince, so Genoa and Lucca are now just family estates of the Buonapartes. But I warn you, if you don’t tell me that this means war, if you still try to defend the infamies and horrors perpetrated by that Antichrist—I really believe he is Antichrist—I will have nothing more to do with you and you are no longer my friend, no longer my ‘faithful slave,’ as you call yourself! But how do you do? I see I have frightened you—sit down and tell me all the news.' }],
+      ['an empty string for description', { description: '' }]
+    ] as Array<[string, Record<string, string>]>)('rejects %s', async (_desc, input) => {
+      const body = JSON.stringify({ ...basicInput, ...input })
+      const res = await api.request(path, { ...base, body })
       expect(res.status).toBe(StatusCodes.UNPROCESSABLE_ENTITY)
     })
   })
