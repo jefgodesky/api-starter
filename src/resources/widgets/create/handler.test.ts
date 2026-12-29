@@ -24,6 +24,10 @@ describe('POST /widgets', () => {
   describe.runIf(RUN_INT_TESTS)('Against a test database', () => {
     let repo: WidgetRepository
     let id: string = ''
+    const base = {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' }
+    }
 
     beforeAll(() => {
       repo = new WidgetRepository()
@@ -65,8 +69,7 @@ describe('POST /widgets', () => {
       }
 
       const res = await api.request(path, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        ...base,
         body: JSON.stringify({ name: 'Test', ...nope })
       })
 
@@ -84,11 +87,26 @@ describe('POST /widgets', () => {
       const existing = await repo.create({ title: 'Existing', slug: 'test', description: 'Existing widget' })
       id = existing.id
       const res = await api.request(path, {
-        method: 'POST',
-        headers: { 'content-type': 'application/json' },
+        ...base,
         body: JSON.stringify({ title: 'Test', slug: 'test', description: 'New widget.' })
       })
       expect(res.status).toBe(StatusCodes.CONFLICT)
+    })
+
+    it('rejects an empty string for title', async () => {
+      const res = await api.request(path, {
+        ...base,
+        body: JSON.stringify({ title: '', slug: 'test', description: 'New widget.' })
+      })
+      expect(res.status).toBe(StatusCodes.UNPROCESSABLE_ENTITY)
+    })
+
+    it('rejects an empty string for description', async () => {
+      const res = await api.request(path, {
+        ...base,
+        body: JSON.stringify({ title: 'Test', slug: 'test', description: '' })
+      })
+      expect(res.status).toBe(StatusCodes.UNPROCESSABLE_ENTITY)
     })
   })
 })
