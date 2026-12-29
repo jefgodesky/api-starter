@@ -1,9 +1,11 @@
 import { type PgColumn, type PgTable } from 'drizzle-orm/pg-core/index'
 import { type InferInsertModel, type InferSelectModel } from 'drizzle-orm'
 import { varchar } from 'drizzle-orm/pg-core'
+import { type z } from '@hono/zod-openapi'
 import slugify from 'slugify'
 import byRef from '../predicates/by-ref.ts'
-import BaseRepository, { baseTable, type BaseTable } from './base.ts'
+import t from '../../strings/intl.ts'
+import BaseRepository, { baseTable, baseSchema, type BaseTable } from './base.ts'
 
 export type SluggerTable = BaseTable & {
   title: PgColumn
@@ -14,6 +16,12 @@ export const sluggerTable = {
   ...baseTable,
   title: varchar({ length: 255 }).default('Untitled').notNull(),
   slug: varchar({ length: 255 }).unique()
+}
+
+export const sluggerSchema = {
+  ...baseSchema,
+  title: (schema: z.ZodString) => schema.min(1).openapi({ description: t('docs.base.title.desc'), example: t('docs.base.title.example') }),
+  slug: (schema: z.ZodString) => schema.min(1).openapi({ description: t('docs.base.slug.desc'), example: t('docs.base.slug.example') })
 }
 
 class SluggerRepository<T extends SluggerTable> extends BaseRepository<T> {

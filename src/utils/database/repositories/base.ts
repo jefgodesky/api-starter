@@ -1,7 +1,9 @@
+import { z } from '@hono/zod-openapi'
 import { count, desc, getColumns, type InferSelectModel, type InferInsertModel, type SQL, asc } from 'drizzle-orm'
 import { uuid, timestamp, type PgTable, type PgColumn } from 'drizzle-orm/pg-core/index'
 import { type Database } from '../../../db.ts'
 import { type SortField } from '../../../types.ts'
+import t from '../../../utils/strings/intl.ts'
 import byID from '../predicates/by-id.ts'
 import env from '../../../env.ts'
 
@@ -24,9 +26,15 @@ export interface Page<R> {
 }
 
 export const baseTable = {
-  id: uuid().defaultRandom().primaryKey(),
+  id: uuid().defaultRandom().notNull().primaryKey(),
   created: timestamp({ withTimezone: true }).defaultNow().notNull(),
   updated: timestamp({ withTimezone: true }).defaultNow().notNull().$onUpdate(() => new Date())
+}
+
+export const baseSchema = {
+  id: (schema: z.ZodUUID) => schema.openapi({ description: t('docs.base.id.desc'), example: t('docs.base.id.example') }),
+  created: (schema: z.ZodDate) => schema.openapi({ description: t('docs.base.created.desc'), example: t('docs.base.created.example') }),
+  updated: (schema: z.ZodDate) => schema.openapi({ description: t('docs.base.updated.desc'), example: t('docs.base.updated.example') })
 }
 
 export const serverManagedColumns = Object.fromEntries(

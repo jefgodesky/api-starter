@@ -44,6 +44,22 @@ docs:
         A machine-readable issue code. The set of possible responses includes
         Zod validation codes (e.g. `invalid_type`, `too_small`) alongside
         API-specific codes.
+  base:
+    id:
+      desc: A UUID that uniquely identifies a particular item in a collection.
+      example: 123e4567-e89b-12d3-a456-426614174000
+    created:
+      desc: A timestamp from when the item was created, formatted according to RFC 3339, section 5.6.
+      example: 2017-07-21T17:32:28Z
+    updated:
+      desc: A timestamp from when the item was most recently updated, formatted according to RFC 3339, section 5.6.
+      example: 2017-07-21T17:32:28Z
+    title:
+      desc: The item’s title.
+      example: Example
+    slug:
+      desc: A (somewhat) human-readable string that uniquely identifies a particular item in a collection.
+      example: example
   root:
     get:
       200:
@@ -57,6 +73,10 @@ docs:
           [MDN documentation on the Link header](https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Link).
   widgets:
     name: Widgets
+    fields:
+      description:
+        desc: A description of the widget.
+        example: Even the very wise cannot see all ends.
     create:
       request:
         body: >
