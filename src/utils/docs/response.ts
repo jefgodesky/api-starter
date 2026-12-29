@@ -1,23 +1,21 @@
 import { z } from '@hono/zod-openapi'
-import { type ContentfulStatusCode } from 'hono/utils/http-status'
+import { type StatusCode } from 'hono/utils/http-status'
 
 export type ResponseDocumentation<
-  S extends z.ZodType,
+  S extends z.ZodType | undefined = undefined,
   H extends z.ZodType | undefined = undefined
-> = Record<ContentfulStatusCode, {
+> = Record<StatusCode, {
   description: string
-  content: {
-    [mime: string]: { schema: S, example?: unknown }
-  }
-} & (H extends z.ZodType ? { headers: H } : {})>
+} & (S extends z.ZodType ? { content: { [mime: string]: { schema: S, example?: unknown } } } : {})
+  & (H extends z.ZodType ? { headers: H } : {})>
 
 const documentResponse = <
-  S extends z.ZodType,
+  S extends z.ZodType | undefined = undefined,
   H extends z.ZodType | undefined = undefined
 >(
   status: number,
   description: string,
-  schema: S,
+  schema?: S,
   options: {
     headers?: H,
     mimeType?: string,
@@ -27,11 +25,13 @@ const documentResponse = <
   const { headers, mimeType, example } = options
   const mime = mimeType ?? 'application/json'
   return {
-    [status as ContentfulStatusCode]: {
+    [status]: {
       description,
-      content: {
-        [mime]: example === undefined ? { schema } : { schema, example }
-      },
+      ...(schema === undefined
+        ? {}
+        : {
+            content: { [mime]: example === undefined ? { schema } : { schema, example } }
+          }),
       ...(headers === undefined ? {} : { headers })
     }
   } as ResponseDocumentation<S, H>
