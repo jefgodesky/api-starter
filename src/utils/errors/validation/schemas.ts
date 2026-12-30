@@ -22,8 +22,3 @@ export const IssueSchema = IssueLocationSchema.extend({
   code: z.string().describe(t('docs.schemas.issue.code')),
 }).openapi('Issue')
 export type Issue = z.infer<typeof IssueSchema>
-
-export const ValidationCauseSchema = z.object({
-  issues: IssueSchema.array().min(1)
-})
-export type ValidationCause = z.infer<typeof ValidationCauseSchema>
