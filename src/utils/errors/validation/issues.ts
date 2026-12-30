@@ -1,11 +1,11 @@
 import { type HTTPException } from 'hono/http-exception'
-import { ValidationCauseSchema, type Issue } from './schemas.ts'
+import { type Issue } from './schemas.ts'
 import getErrorCause from '../cause.ts'
 
 const getIssues = (err: HTTPException): Issue[] | null => {
-  const parsed = ValidationCauseSchema.safeParse(getErrorCause(err))
-  return parsed.success && parsed.data.issues.length > 0
-    ? parsed.data.issues
+  const { issues } = getErrorCause(err)
+  return Array.isArray(issues) && issues.length > 0
+    ? issues as Issue[]
     : null
 }
 

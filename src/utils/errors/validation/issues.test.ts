@@ -18,20 +18,15 @@ describe('getIssues', () => {
 
   it.each([
     ['there is no cause', undefined],
-    ['there are no issues', { context: {} }],
+    ['issues doesn’t exist', { context: {} }],
     ['issues isn’t an array', { issues: false }],
-    ['issues is an empty array', { issues: [] }],
-    ['an issue is malformed', { issues: [issue, { detail: true }] }],
-    ['an issue has an unknown target', { issues: [{ ...issue, target: 'json' }] }]
+    ['there are zero issues', { issues: [] }]
   ] as Array<[string, unknown]>)('returns null when %s', (_description, cause) => {
     expect(getIssues(createException(cause))).toBeNull()
   })
 
-  it('returns the issues', () => {
-    expect(getIssues(createException({ issues: [issue] }))).toEqual([issue])
-  })
-
-  it('strips unknown properties', () => {
-    expect(getIssues(createException({ issues: [{ ...issue, extra: true }] }))).toEqual([issue])
+  it('returns issues provided', () => {
+    const issues = [issue]
+    expect(getIssues(createException({ issues }))).toBe(issues)
   })
 })
