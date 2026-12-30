@@ -1,6 +1,6 @@
 import { createMiddleware } from 'hono/factory'
 import type { APIEnv } from '../../types.ts'
-import toCacheControl, { type CachePolicy } from '../../utils/cache/control.ts'
+import toCacheControl, { type CachePolicy } from '../../utils/headers/control.ts'
 
 const cacheControl = (
   policy: CachePolicy = { maxAge: 300, staleWhileRevalidate: 300 }
