@@ -11,7 +11,13 @@ errors:
     notFound:
       title: "{type.cap} Not Found"
       detail: "The requested {type.lower} at {context.req.path} could not be found."
+    badRequest:
+      detail: "The request could not be understood. Check that it is well-formed (for example, that a JSON body is valid JSON)."
+      title: "Bad Request"
     unauthorized:
+      title: "Unauthorized"
+      detail: "You must provide valid credentials to access the content at {context.req.path}."
+    forbidden:
       title: "Forbidden"
       detail: "You do not have permission to access the content at {context.req.path}."
     conflict:
@@ -23,6 +29,9 @@ errors:
     validation:
       title: "Validation failed"
       detail: "The submitted data could not be validated. See the `issues` property for more details."
+    generic:
+      title: "{reason}"
+      detail: "The request to {context.req.path} could not be completed."
     other:
       title: "Internal Server Error"
       detail: "Something has gone wrong. It’s probably a problem with the API, not your request."

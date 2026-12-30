@@ -1,11 +1,12 @@
 import { type ErrorResponse, type ValidationErrorResponse } from '../../errors/schemas.ts'
 import { type Issue } from '../../errors/validation/schemas.ts'
+import { type ErrorKey } from '../../errors/codes.ts'
 import createError from '../../errors/create.ts'
 import createErrorResponse from '../../errors/response.ts'
 import versionPath from '../../version/path.ts'
 
 const exampleError = (
-  key: string,
+  key: ErrorKey,
   path: string,
   options: {
     cause?: Record<string, unknown>
@@ -16,10 +17,9 @@ const exampleError = (
   const context = { req: { path: versionPath(path) } }
   const err = createError(key, {
     ...cause,
-    context,
     ...(issues === undefined ? {} : { issues })
   })
-  return createErrorResponse(err)
+  return createErrorResponse(err, context)
 }
 
 export default exampleError

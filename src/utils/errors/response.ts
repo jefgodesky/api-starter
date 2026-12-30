@@ -1,27 +1,35 @@
+import { STATUS_CODES } from 'node:http'
 import { HTTPException } from 'hono/http-exception'
-import { getNestedValue, isString } from '@revolutionarygamesco/common'
 import { type ErrorResponse, type ValidationErrorResponse } from './schemas.ts'
-import { ValidationCauseSchema } from './validation/schemas.ts'
+import { statusCodes, errorKeys } from './codes.ts'
 import getErrorCause from './cause.ts'
+import getErrorStatus from './status.ts'
+import getIssues from './validation/issues.ts'
 import t from '../strings/intl.ts'
 
 const createErrorResponse = (
-  err: HTTPException
+  err: Error,
+  context: { req: { path: string } }
 ): ErrorResponse | ValidationErrorResponse => {
-  const prefix = `errors.http.${err.message}`
-  const cause = getErrorCause(err)
-  const title = t(`${prefix}.title`, cause)
-  const detail = t(`${prefix}.detail`, cause)
+  const status = getErrorStatus(err)
+  const isHTTPException = err instanceof HTTPException
+  const issues = isHTTPException && status === statusCodes.validation ? getIssues(err) : null
 
-  const path = getNestedValue(cause, 'context.req.path')
-  const instance = isString(path) ? path : null
+  const key = status === statusCodes.validation && !issues ? undefined : errorKeys.get(status)
+  const prefix = `errors.http.${key ?? 'generic'}`
+  const data = {
+    ...(isHTTPException ? getErrorCause(err) : {}),
+    reason: STATUS_CODES[status] ?? 'Error',
+    context
+  }
 
-  const base = { title, detail, status: err.status }
-  const withInstance = instance ? { ...base, instance } : base
-  const validation = ValidationCauseSchema.safeParse(cause)
-  return validation.success
-    ? { ...withInstance, issues: validation.data.issues }
-    : withInstance
+  return {
+    title: t(`${prefix}.title`, data),
+    detail: t(`${prefix}.detail`, data),
+    status,
+    instance: context.req.path,
+    ...(issues ? { issues } : {})
+  }
 }
 
 export default createErrorResponse
