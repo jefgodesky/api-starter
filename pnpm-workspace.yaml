@@ -2,7 +2,7 @@ allowBuilds:
   esbuild: true
   lefthook: true
 minimumReleaseAgeExclude:
-  - '@revolutionarygamesco/common@1.6.2'
+  - '@revolutionarygamesco/common@1.6.3'
 overrides:
   '@typescript-eslint/typescript-estree>@typescript/native:peer': '7'
 permissions:

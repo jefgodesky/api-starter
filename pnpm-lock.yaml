@@ -204,8 +204,8 @@ importers:
         specifier: ^3.3.0
         version: 3.3.0(pino@10.4.0)
       '@revolutionarygamesco/common':
-        specifier: ^1.6.2
-        version: 1.6.2(yaml@2.9.1)
+        specifier: ^1.6.3
+        version: 1.6.3(yaml@2.9.1)
       '@scalar/hono-api-reference':
         specifier: ^0.12.30
         version: 0.12.30(hono@4.13.24)
@@ -586,8 +586,8 @@ packages:
   '@pinojs/redact@0.4.0':
     resolution: {integrity: sha512-k2ENnmBugE/rzQfEcdWHcCY+/FM3VLzH9cYEsbdsoqrvzAKRhUZeRNhAZvB8OitQJ1TBed3yqWtdjzS6wJKBwg==}
 
-  '@revolutionarygamesco/common@1.6.2':
-    resolution: {integrity: sha512-tEikF3L9ycvTvdumcCZdwzuzEc416ywZcbt2tQOpwsPwUINr/pRHwUb+Dqmb2cS4iM6jH1biJl+KKYu2BSl1ng==}
+  '@revolutionarygamesco/common@1.6.3':
+    resolution: {integrity: sha512-igQ4B49xu4JA8R7mRR7CNNoxLpnVYPqB8vO/xU4gox1t6sMQXvQ1rIW8GhzDogQq6cTyKd0HmHzUzCQlK6Xcxw==}
     peerDependencies:
       yaml: ^2.9.0
     peerDependenciesMeta:
@@ -2231,7 +2231,7 @@ snapshots:
 
   '@pinojs/redact@0.4.0': {}
 
-  '@revolutionarygamesco/common@1.6.2(yaml@2.9.1)':
+  '@revolutionarygamesco/common@1.6.3(yaml@2.9.1)':
     optionalDependencies:
       yaml: 2.9.1
 
