@@ -1,4 +1,4 @@
-import getRoot from '../../utils/strings/root.ts'
+import getRoot from '../strings/root.ts'
 
 const getDocsLinks = (): string => {
   return [

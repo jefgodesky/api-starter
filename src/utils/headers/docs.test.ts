@@ -1,6 +1,6 @@
 import { describe, it } from 'vitest'
-import getRoot from '../../utils/strings/root.ts'
-import { expectLinkDocs } from '../../utils/testing/link-docs.ts'
+import getRoot from '../strings/root.ts'
+import { expectLinkDocs } from '../testing/link-docs.ts'
 import getDocsLinks from './docs.ts'
 
 describe('getDocsLinks', () => {
