@@ -19,12 +19,22 @@ describe('SluggerRepository', () => {
   const id = crypto.randomUUID()
   const slug = 'test'
   const created = new Date()
-  const record = { id, slug, name: 'Test', created }
+  const record = { id, slug, title: 'Test', created }
 
   describe('Against a mocked database', () => {
     const getArgs = (queries: MockQuery[][], method: string): unknown[] | undefined => {
       return queries[0].find(c => c.method === method)?.args
     }
+
+    describe('create', () => {
+      it('can handle non-Latin slugs', async () => {
+        const nonLatin = { id, title: '日本語', slug: '日本語', created: new Date(), updated: new Date() }
+        const { db, queries } = createMockDB([nonLatin])
+        const actual = await new SluggerRepository(table, db).create({ title: nonLatin.title })
+        expect(getArgs(queries, 'values')).toEqual([{ title: nonLatin.title, slug: nonLatin.slug }])
+        expect(actual).toEqual(nonLatin)
+      })
+    })
 
     describe('get', () => {
       it('fetches a record by ID', async () => {

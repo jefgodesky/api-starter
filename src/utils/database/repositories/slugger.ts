@@ -33,9 +33,10 @@ class SluggerRepository<T extends SluggerTable> extends BaseRepository<T> {
     values: InferInsertModel<T>
   ): Promise<InferSelectModel<T>> {
     const { title, slug } = values as { title?: string, slug?: string }
+    const remove = /[^\p{L}\p{M}\p{N}\s-]/gu
     return await super.create({
       ...values,
-      slug: slug ?? slugify(title ?? 'Untitled', { lower: true, strict: true })
+      slug: slug ?? slugify(title ?? 'Untitled', { lower: true, remove }) ?? null
     })
   }
 
