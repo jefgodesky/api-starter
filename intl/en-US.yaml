@@ -44,6 +44,9 @@ docs:
         A machine-readable issue code. The set of possible responses includes
         Zod validation codes (e.g. `invalid_type`, `too_small`) alongside
         API-specific codes.
+    page:
+      records: "The records on this page."
+      total: "The total number of records available across all pages."
   base:
     id:
       desc: A UUID that uniquely identifies a particular item in a collection.
