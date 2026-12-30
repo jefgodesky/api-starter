@@ -14,7 +14,7 @@ export type SluggerTable = BaseTable & {
 
 export const sluggerTable = {
   ...baseTable,
-  title: varchar({ length: 255 }).default('Untitled').notNull(),
+  title: varchar({ length: 255 }).notNull(),
   slug: varchar({ length: 255 }).unique()
 }
 
@@ -32,11 +32,11 @@ class SluggerRepository<T extends SluggerTable> extends BaseRepository<T> {
   async create (
     values: InferInsertModel<T>
   ): Promise<InferSelectModel<T>> {
-    const { title, slug } = values as { title?: string, slug?: string }
+    const { title, slug } = values as { title: string, slug?: string | null }
     const remove = /[^\p{L}\p{M}\p{N}\s-]/gu
     return await super.create({
       ...values,
-      slug: slug ?? slugify(title ?? 'Untitled', { lower: true, remove }) ?? null
+      slug: slug ?? slugify(title, { lower: true, remove }) ?? null
     })
   }
 

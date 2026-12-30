@@ -2,7 +2,7 @@
   "type": "diff",
   "version": "10",
   "dialect": "postgres",
-  "id": "650feb03-6d54-459a-ba9a-78908673b66e",
+  "id": "2869d307-7d03-4e47-b4fc-fed77c32bf25",
   "prevIds": [
     "1a4e6461-b30d-4b35-b393-93f6146dc713"
   ],
@@ -96,7 +96,7 @@
         "typeSchema": null,
         "notNull": true,
         "dimensions": 0,
-        "default": "'Untitled'",
+        "default": null,
         "generated": null,
         "identity": null,
         "entityType": "columns"
