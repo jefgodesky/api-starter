@@ -1,27 +1,34 @@
 import { z } from '@hono/zod-openapi'
 import { type StatusCode } from 'hono/utils/http-status'
 
+type Literal<C extends number> = `${C}` extends `${infer N extends number}` ? N : never
+
 export type ResponseDocumentation<
+  C extends StatusCode,
   S extends z.ZodType | undefined = undefined,
+  M extends string = 'application/json',
   H extends z.ZodType | undefined = undefined
-> = Record<StatusCode, {
-  description: string
-} & (S extends z.ZodType ? { content: { [mime: string]: { schema: S, example?: unknown } } } : {})
-  & (H extends z.ZodType ? { headers: H } : {})>
+> = {
+  [K in Literal<C>]: { description: string }
+  & (S extends z.ZodType ? { content: { [K in M]: { schema: S, example?: unknown } } } : {})
+  & (H extends z.ZodType ? { headers: H } : {})
+}
 
 const documentResponse = <
+  C extends StatusCode,
   S extends z.ZodType | undefined = undefined,
+  M extends string = 'application/json',
   H extends z.ZodType | undefined = undefined
 >(
-  status: number,
+  status: C,
   description: string,
   schema?: S,
   options: {
     headers?: H,
-    mimeType?: string,
+    mimeType?: M,
     example?: unknown
   } = {}
-): ResponseDocumentation<S, H> => {
+): ResponseDocumentation<C, S, M, H> => {
   const { headers, mimeType, example } = options
   const mime = mimeType ?? 'application/json'
   return {
@@ -34,7 +41,7 @@ const documentResponse = <
           }),
       ...(headers === undefined ? {} : { headers })
     }
-  } as ResponseDocumentation<S, H>
+  } as ResponseDocumentation<C, S, M, H>
 }
 
 export default documentResponse

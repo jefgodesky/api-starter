@@ -8,6 +8,11 @@ import createListQuerySchema from '../../../utils/docs/params/list.ts'
 import WidgetRepository from '../db/repository.ts'
 import t from '../../../utils/strings/intl.ts'
 
+const page = z.object({
+  records: z.array(schema),
+  total: z.int().min(0)
+})
+
 const route = createRoute({
   tags: [t('docs.widgets.name')],
   method: 'get',
@@ -19,7 +24,7 @@ const route = createRoute({
     cacheControl()
   ],
   responses: {
-    ...documentResponse(StatusCodes.OK, t('docs.widgets.list.200.main'), z.array(schema))
+    ...documentResponse(StatusCodes.OK, t('docs.widgets.list.200.main'), page)
   }
 })
 
