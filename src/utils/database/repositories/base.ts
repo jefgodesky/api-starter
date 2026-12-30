@@ -105,14 +105,9 @@ class BaseRepository<T extends BaseTable> {
     offset = 0,
     limit = env.DEFAULT_PAGE_SIZE ?? 10
   }: Partial<ListOptions> = {}): Promise<Page<InferSelectModel<T>>> {
-    const [records, [{ total }]] = await Promise.all([
-      this.db.select().from(this.t).where(where).orderBy(...this.orderBy(sort)).offset(offset).limit(limit),
-      this.db.select({ total: count() }).from(this.t).where(where)
-    ])
-    return {
-      records: records as Array<InferSelectModel<T>>,
-      total
-    }
+    const records = await this.db.select().from(this.t).where(where).orderBy(...this.orderBy(sort)).offset(offset).limit(limit) as Array<InferSelectModel<T>>
+    const [{ total }] = await this.db.select({ total: count() }).from(this.t).where(where)
+    return { records, total }
   }
 
   async create (
