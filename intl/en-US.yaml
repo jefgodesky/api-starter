@@ -123,6 +123,13 @@ docs:
         main: >
           The widget could not be updated because the data provided could not
           be validated. The JSON body describes the error(s) encountered.
+    delete:
+      204:
+        main: >
+          The widget has been deleted.
+      404:
+        main: >
+          No widget could be found with the ID or slug provided in the path.
   params:
     ref: A UUID or slug that identifies the item.
     pagination:

@@ -1,0 +1,30 @@
+import { createRoute } from '@hono/zod-openapi'
+import { StatusCodes } from 'http-status-codes'
+import { ErrorSchema } from '../../../utils/errors/schemas.ts'
+import { ProblemContentType } from '../../../middlewares/errors/on.ts'
+import documentResponse from '../../../utils/docs/response.ts'
+import createRefPathSchema from '../../../utils/docs/params/ref.ts'
+import exampleError from '../../../utils/docs/examples/error.ts'
+import t from '../../../utils/strings/intl.ts'
+
+const nowhere = exampleError('notFound', 'widgets/nowhere', {
+  cause: { type: 'widget' }
+})
+
+const route = createRoute({
+  tags: [t('docs.widgets.name')],
+  method: 'delete',
+  path: '/{ref}',
+  request: {
+    params: createRefPathSchema()
+  },
+  responses: {
+    ...documentResponse(StatusCodes.NO_CONTENT, t('docs.widgets.delete.204.main')),
+    ...documentResponse(StatusCodes.NOT_FOUND, t('docs.widgets.delete.404.main'), ErrorSchema, {
+      mimeType: ProblemContentType,
+      example: nowhere
+    })
+  }
+})
+
+export default route
