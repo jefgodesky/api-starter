@@ -2,7 +2,8 @@ import { type PgColumn, type PgTable } from 'drizzle-orm/pg-core/index'
 import { type InferInsertModel, type InferSelectModel } from 'drizzle-orm'
 import { varchar } from 'drizzle-orm/pg-core'
 import { type z } from '@hono/zod-openapi'
-import toSlug, { SLUG_LENGTH } from '../../strings/slug.ts'
+import { isUUID } from '@revolutionarygamesco/common'
+import toSlug, { SLUG_LENGTH, SLUG_PATTERN } from '../../strings/slug.ts'
 import byRef from '../predicates/by-ref.ts'
 import t from '../../strings/intl.ts'
 import BaseRepository, { baseTable, baseSchema, type BaseTable } from './base.ts'
@@ -22,6 +23,15 @@ export const sluggerSchema = {
   ...baseSchema,
   title: (schema: z.ZodString) => schema.min(1).openapi({ description: t('docs.base.title.desc'), example: t('docs.base.title.example') }),
   slug: (schema: z.ZodString) => schema.min(1).openapi({ description: t('docs.base.slug.desc'), example: t('docs.base.slug.example') })
+}
+
+export const sluggerInputSchema = {
+  title: (schema: z.ZodString) => sluggerSchema.title(schema.trim()),
+  slug: (schema: z.ZodString) => sluggerSchema.slug(
+    schema
+      .regex(SLUG_PATTERN, t('errors.schema.slug.format'))
+      .refine(slug => !isUUID(slug), t('errors.schema.slug.uuid'))
+  ).openapi({ pattern: SLUG_PATTERN.source })
 }
 
 class SluggerRepository<T extends SluggerTable> extends BaseRepository<T> {

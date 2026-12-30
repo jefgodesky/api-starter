@@ -4,6 +4,11 @@ test:
 errors:
   schema:
     semver: "Invalid semantic version format. Version string must be of the form MAJOR.MINOR.PATCH[-PRERELEASE][+BUILD]."
+    slug:
+      format: "A slug can only contain letters and numbers, separated by hyphens."
+      uuid: "A slug cannot be a UUID."
+    update:
+      empty: "You must provide at least one field to update."
   http:
     status:
       min: "A valid HTTP status must be 100 or greater."

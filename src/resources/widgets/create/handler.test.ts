@@ -95,7 +95,10 @@ describe('POST /widgets', () => {
     it.each([
       ['an empty string for title', { title: '' }],
       ['a title that’s too long', { title: 'a'.repeat(256) }],
-      ['an empty string for description', { description: '' }]
+      ['an empty string for description', { description: '' }],
+      ['a title that’s only spaces', { title: '   ' }],
+      ['a slug with invalid characters', { slug: 'Hello World/?#' }],
+      ['a slug that’s a UUID', { slug: crypto.randomUUID() }]
     ] as Array<[string, Record<string, string>]>)('rejects %s', async (_desc, input) => {
       const body = JSON.stringify({ ...basicInput, ...input })
       const res = await api.request(path, { ...base, body })
