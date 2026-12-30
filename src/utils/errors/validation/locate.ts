@@ -15,12 +15,9 @@ const targets: Record<keyof ValidationTargets, IssueTarget> = {
 const locateIssue = (
   validationTarget: keyof ValidationTargets,
   path: PropertyKey[]
-): IssueLocation => {
-  const target = targets[validationTarget]
-  const pointer = target === 'body'
-    ? zodPathToPointer(path)
-    : path[0] ? path[0].toString() : ''
-  return { target, pointer }
-}
+): IssueLocation => ({
+  target: targets[validationTarget],
+  pointer: zodPathToPointer(path)
+})
 
 export default locateIssue
