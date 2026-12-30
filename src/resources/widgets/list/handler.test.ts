@@ -1,9 +1,11 @@
 import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect, vi } from 'vitest'
 import { type API } from '../../../utils/routers/api.ts'
 import { StatusCodes } from 'http-status-codes'
+import { ValidationErrorSchema } from '../../../utils/errors/schemas.ts'
 import createTestAPI from '../../../utils/testing/api.ts'
 import versionPath from '../../../utils/version/path.ts'
 import WidgetRepository, { type WidgetRecord } from '../db/repository.ts'
+import t from '../../../utils/strings/intl.ts'
 import env from '../../../env.ts'
 import db from '../../../db.ts'
 import route from './route.ts'
@@ -41,6 +43,18 @@ describe('GET /widgets', () => {
     it('is sorted and paginated', async () => {
       await api.request(`${path}?sort=title&i=20&n=5`)
       expect(list).toHaveBeenCalledWith({ limit: 5, offset: 20, sort: [{ key: 'title', dir: 'asc' }] })
+    })
+
+    it('throws an error when given an invalid sort parameter', async () => {
+      const res = await api.request(`${path}?sort=nope`)
+      const body = await res.json()
+      expect(res.status).toBe(StatusCodes.UNPROCESSABLE_ENTITY)
+      expect(ValidationErrorSchema.safeParse(body).success).toBe(true)
+      expect(body.title).toBe(t('errors.http.validation.title'))
+      expect(body.issues).toEqual([
+        expect.objectContaining({ target: 'query', pointer: '/sort', code: 'invalid_format' })
+      ])
+      expect(list).not.toHaveBeenCalled()
     })
 
     it('returns the records', async () => {
