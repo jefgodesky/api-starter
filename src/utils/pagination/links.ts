@@ -1,5 +1,6 @@
 import { addParams } from '@revolutionarygamesco/common'
 import { type PageLimits } from './calc.ts'
+import createLinks from '../headers/links.ts'
 import env from '../../env.ts'
 
 const getPaginationLinks = (
@@ -15,12 +16,14 @@ const getPaginationLinks = (
   const next = limits.next ? addParams(base, new URLSearchParams({ i: limits.next.toString(), ...add })) : null
   const last = addParams(base, new URLSearchParams({ i: limits.last.toString(), ...add }))
 
-  return [
-    `<${first.toString()}>; rel="first"`,
-    prev ? `<${prev.toString()}>; rel="prev"` : null,
-    next ? `<${next.toString()}>; rel="next"` : null,
-    `<${last.toString()}>; rel="last"`
-  ].filter(link => link !== prev).join(', ')
+  const links = [
+    { url: first, rel: 'first' },
+    { url: prev, rel: 'prev' },
+    { url: next, rel: 'next' },
+    { url: last, rel: 'last' }
+  ].flatMap(({ url, rel }) => url ? [{ url: url.toString(), rel }] : [])
+
+  return createLinks(...links)
 }
 
 export default getPaginationLinks

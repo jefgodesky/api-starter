@@ -1,6 +1,7 @@
 import { type APIRouteHandler, type RouterMeta } from '../../../types.ts'
 import route from './route.ts'
 import versionPath from '../../../utils/version/path.ts'
+import createLinks from '../../../utils/headers/links.ts'
 
 const createRootListHandler = (routers: RouterMeta[]): APIRouteHandler<typeof route> => {
   return c => {
@@ -9,11 +10,12 @@ const createRootListHandler = (routers: RouterMeta[]): APIRouteHandler<typeof ro
 
     for (const { path, resource } of routers) {
       const abs = versionPath(path)
-      links.push(`<${abs}>; rel="service"`)
+      links.push(abs)
       directory[resource] = abs
     }
 
-    c.header('Link', links.join(', '), { append: true })
+    const data = links.map(url => ({ url, rel: 'service' }))
+    c.header('Link', createLinks(...data), { append: true })
     return c.json(directory)
   }
 }
