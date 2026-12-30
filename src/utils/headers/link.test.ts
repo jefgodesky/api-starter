@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import createLink from './link.ts'
 
-describe('createLinks', () => {
+describe('createLink', () => {
   const url = 'http://test.com/example?a=1'
   const rel = 'external'
 
