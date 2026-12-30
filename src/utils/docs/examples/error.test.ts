@@ -15,7 +15,7 @@ describe('exampleError', () => {
   })
 
   it('interpolates the cause', () => {
-    const actual = exampleError('notFound', 'widgets/test', { cause: { Type: 'Widget', type: 'widget' } })
+    const actual = exampleError('notFound', 'widgets/test', { cause: { type: { cap: 'Widget', lower: 'widget' } } })
     expect(actual.title).toBe('Widget Not Found')
     expect(actual.status).toBe(StatusCodes.NOT_FOUND)
   })

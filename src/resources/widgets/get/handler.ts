@@ -7,7 +7,7 @@ import WidgetRepository from '../db/repository.ts'
 const handler: APIRouteHandler<typeof route> = async (c) => {
   const { ref } = c.req.valid('param')
   const record = await new WidgetRepository().get(ref)
-  if (!record) throw createError('notFound', { context: c, Type: 'Widget', type: 'widget' })
+  if (!record) throw createError('notFound', { type: { cap: 'Widget', lower: 'widget' } })
   return c.json(record, StatusCodes.OK)
 }
 

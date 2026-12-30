@@ -9,8 +9,8 @@ errors:
       min: "A valid HTTP status must be 100 or greater."
       max: "A valid HTTP status must be 599 or less."
     notFound:
-      title: "{Type} Not Found"
-      detail: "The requested {type} at {context.req.path} could not be found."
+      title: "{type.cap} Not Found"
+      detail: "The requested {type.lower} at {context.req.path} could not be found."
     unauthorized:
       title: "Forbidden"
       detail: "You do not have permission to access the content at {context.req.path}."

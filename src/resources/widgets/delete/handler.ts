@@ -7,7 +7,7 @@ import WidgetRepository from '../db/repository.ts'
 const handler: APIRouteHandler<typeof route> = async (c) => {
   const { ref } = c.req.valid('param')
   const check = await new WidgetRepository().delete(ref)
-  if (!check) throw createError('notFound', { context: c, Type: 'Widget', type: 'widget' })
+  if (!check) throw createError('notFound', { type: { cap: 'Widget', lower: 'widget' } })
   return c.body(null, StatusCodes.NO_CONTENT)
 }
 

@@ -4,7 +4,7 @@ import createError from './create.ts'
 import createErrorResponse from './response.ts'
 
 describe('createErrorResponse', () => {
-  const cause = { Type: 'Test', type: 'test', context: { req: { path: '/test' } } }
+  const cause = { type: { cap: 'Test', lower: 'test' }, context: { req: { path: '/test' } } }
 
   it('creates a response that describes the error', () => {
     const err = createError('notFound', cause)
