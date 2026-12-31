@@ -28,9 +28,20 @@ describe('calculatePages', () => {
     [80, { first: 0, prev: 70, next: 90, last: 90 }],
     [90, { first: 0, prev: 80, last: 90 }],
     [92, { first: 0, prev: 80, last: 90 }],
-  ] as Array<[number, PageLimits]>)('returns the correct pages for offset %d', (offset, expected) => {
+  ] as Array<[number, PageLimits]>)('calculates page limits at offset %d', (offset, expected) => {
     vi.mocked(getPageSize).mockReturnValue(10)
     const actual = calculatePages(offset, 99)
     expect(actual).toEqual(expected)
+  })
+
+  it.each([
+    ['when there are no records', 0, 0, { first: 0, last: 0 }],
+    ['when there is exactly one full page', 0, 10, { first: 0, last: 0 }],
+    ['when the last page is full', 0, 20, { first: 0, next: 10, last: 10 }],
+    ['on a full last page', 10, 20, { first: 0, prev: 0, last: 10 }],
+    ['with a weird offset', 5, 99, { first: 0, prev: 0, next: 10, last: 90 }]
+  ] as Array<[string, number, number, PageLimits]>)('calculates page limits %s', (_desc, offset, total, expected) => {
+    vi.mocked(getPageSize).mockReturnValue(10)
+    expect(calculatePages(offset, total)).toEqual(expected)
   })
 })
