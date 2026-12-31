@@ -1,3 +1,4 @@
+import { clamp } from '@revolutionarygamesco/common'
 import getPageSize from './size.ts'
 
 export interface PageLimits {
@@ -16,9 +17,9 @@ const calculatePages = (
   const getPageStart = (index: number): number => Math.floor(index / size) * size
 
   const base = getPageStart(offset)
-  const prev = Math.max(base - size, 0)
-  const next = base + size
   const last = getPageStart(Math.max(total - 1, 0))
+  const prev = clamp(base - size, 0, last - size)
+  const next = base + size
 
   const limits: PageLimits = { first: 0, last }
   if (offset > 0) limits.prev = prev
