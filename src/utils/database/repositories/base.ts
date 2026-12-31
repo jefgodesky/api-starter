@@ -28,7 +28,7 @@ export interface Page<R> {
 export const baseTable = {
   id: uuid().defaultRandom().notNull().primaryKey(),
   created: timestamp({ withTimezone: true }).defaultNow().notNull(),
-  updated: timestamp({ withTimezone: true }).defaultNow().notNull().$onUpdate(() => new Date())
+  updated: timestamp({ withTimezone: true }).defaultNow().notNull()
 }
 
 export const baseSchema = {
