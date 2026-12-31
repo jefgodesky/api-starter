@@ -7,7 +7,8 @@ export default defineConfig({
       '**/dist/**'
     ],
     env: {
-      LANG: 'en-US'
+      LANG: 'en-US',
+      BASE_URL: 'http://localhost:8080'
     }
   }
 })

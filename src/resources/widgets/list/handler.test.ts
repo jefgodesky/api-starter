@@ -5,6 +5,7 @@ import { ValidationErrorSchema } from '../../../utils/errors/schemas.ts'
 import createTestAPI from '../../../utils/testing/api.ts'
 import versionPath from '../../../utils/version/path.ts'
 import WidgetRepository, { type WidgetRecord } from '../db/repository.ts'
+import parseLink from '../../../utils/testing/link.ts'
 import t from '../../../utils/strings/intl.ts'
 import env from '../../../env.ts'
 import db from '../../../db.ts'
@@ -41,8 +42,10 @@ describe('GET /widgets', () => {
     })
 
     it('is sorted and paginated', async () => {
-      await api.request(`${path}?sort=title&i=20&n=5`)
+      const res = await api.request(`${path}?sort=title&i=20&n=5`)
+      const links = parseLink(res.headers.get('Link') ?? '').map(l => l.rel)
       expect(list).toHaveBeenCalledWith({ limit: 5, offset: 20, sort: [{ key: 'title', dir: 'asc' }] })
+      expect(links).toEqual(['service-doc', 'service-desc', 'first', 'last', 'prev'])
     })
 
     it('throws an error when given an invalid sort parameter', async () => {
