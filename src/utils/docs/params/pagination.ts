@@ -1,4 +1,5 @@
 import { z, type OpenAPIHono } from '@hono/zod-openapi'
+import getPageSize from '../../pagination/size.ts'
 import t from '../../strings/intl.ts'
 import env from '../../../env.ts'
 
@@ -19,9 +20,10 @@ export const PageOffsetSchema = queryInt(0)
     default: 0,
     example: 0
   })
-  .optional()
+  .default(0)
 
 export const PageSizeSchema = queryInt(1)
+  .transform(n => getPageSize(n))
   .openapi('PageSize', {
     param: {
       name: 'n',
@@ -34,7 +36,7 @@ export const PageSizeSchema = queryInt(1)
     default: DEFAULT_PAGE_SIZE,
     example: DEFAULT_PAGE_SIZE
   })
-  .optional()
+  .default(getPageSize(DEFAULT_PAGE_SIZE))
 
 export const PaginationQuerySchema = z.object({
   i: PageOffsetSchema,

@@ -1,15 +1,21 @@
 import { describe, it, expect } from 'vitest'
 import { OpenAPIHono } from '@hono/zod-openapi'
+import env from '../../../env.ts'
 import getOpenAPI from '../openapi.ts'
 import PaginationQuerySchema, { registerPaginationParams } from './pagination.ts'
 
 describe('PaginationQuerySchema', () => {
-  it('accepts an empty query', () => {
-    expect(PaginationQuerySchema.parse({})).toEqual({})
+  it('defaults page size to specified value', () => {
+    expect(PaginationQuerySchema.parse({})).toEqual({ i: 0, n: env.DEFAULT_PAGE_SIZE })
   })
 
   it('parses numbers', () => {
     expect(PaginationQuerySchema.parse({ i: '20', n: '5' })).toEqual({ i: 20, n: 5 })
+  })
+
+  it('won’t allow page size to exceed maximum', () => {
+    const n = (env.MAX_PAGE_SIZE + 1).toString()
+    expect(PaginationQuerySchema.parse({ n }).n).toBe(env.MAX_PAGE_SIZE)
   })
 
   it.each([

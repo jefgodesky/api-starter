@@ -1,9 +1,14 @@
 import { z } from '@hono/zod-openapi'
+import { type SortField } from '../../../types.ts'
 import t from '../../strings/intl.ts'
 
 const escapeRegExp = (
   str: string
 ): string => str.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+
+const parseField = (field: string): SortField => field.startsWith('-')
+  ? { key: field.slice(1), dir: 'desc' }
+  : { key: field, dir: 'asc' }
 
 const createSortQuerySchema = (
   fields: readonly string[]
@@ -27,6 +32,7 @@ const createSortQuerySchema = (
         items: { type: 'string', enum: options }
       })
       .optional()
+      .transform(sort => sort?.split(',').map(parseField) ?? [])
   })
 }
 
