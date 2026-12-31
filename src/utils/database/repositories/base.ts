@@ -41,6 +41,9 @@ export const serverManagedColumns = Object.fromEntries(
   Object.keys(baseTable).map(key => [key, true])
 ) as { readonly [K in keyof typeof baseTable]: true }
 
+export const requireFields = <T extends z.ZodObject>(schema: T) =>
+  schema.refine(values => Object.keys(values).length > 0, t('errors.schema.update.empty'))
+
 class BaseRepository<T extends BaseTable> {
   constructor (
     protected readonly table: T,

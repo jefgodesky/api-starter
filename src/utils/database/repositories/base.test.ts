@@ -1,5 +1,6 @@
 import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from 'vitest'
 import { sql, eq, asc, desc, type SQL } from 'drizzle-orm'
+import { drizzle } from 'drizzle-orm/node-postgres'
 import { pgTable, varchar, PgDialect } from 'drizzle-orm/pg-core'
 import { isUUID } from '@revolutionarygamesco/common'
 import createMockDB, { type MockQuery } from '../../testing/db.ts'
@@ -137,6 +138,11 @@ describe('BaseRepository', () => {
       it('returns null if no such record exists', async () => {
         const { db } = createMockDB([])
         expect(await new BaseRepository(table, db).update(id, { name })).toBeNull()
+      })
+
+      it('throws an error if the update is empty', async () => {
+        const repo = new BaseRepository(table, drizzle.mock())
+        await expect(repo.update(id, {})).rejects.toThrow('No values to set')
       })
     })
 
