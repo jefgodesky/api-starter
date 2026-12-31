@@ -1,11 +1,12 @@
 import { z } from '@hono/zod-openapi'
 import { varchar, type PgColumn } from 'drizzle-orm/pg-core'
 import { type InferInsertModel, type InferSelectModel } from 'drizzle-orm'
+import type { BaseTable, Predicate } from '../../../types.ts'
 import toSlug, { SLUG_LENGTH, SLUG_PATTERN } from '../../strings/slugs/to.ts'
 import generateSlug from '../../strings/slugs/gen.ts'
 import byRef from '../predicates/by-ref.ts'
 import t from '../../strings/intl.ts'
-import BaseRepository, { baseTable, baseSchema, type BaseTable } from './base.ts'
+import BaseRepository, { baseTable, baseSchema } from './base.ts'
 
 export type SluggerTable = BaseTable & {
   title: PgColumn
@@ -53,26 +54,26 @@ class SluggerRepository<T extends SluggerTable> extends BaseRepository<T> {
     })
   }
 
-  async get (id: string): Promise<InferSelectModel<T> | null> {
-    return await this.find(byRef(this.table, id))
+  async get (
+    id: string,
+    predicate: Predicate<T> = byRef
+  ): Promise<InferSelectModel<T> | null> {
+    return super.get(id, predicate)
   }
 
   async update (
     id: string,
-    values: Partial<InferInsertModel<T>>
+    values: Partial<InferInsertModel<T>>,
+    predicate: Predicate<T> = byRef
   ): Promise<InferSelectModel<T> | null> {
-    const [row] = await this.db.update(this.t)
-      .set(values)
-      .where(byRef(this.table, id))
-      .returning()
-    return row as InferSelectModel<T> ?? null
+    return super.update(id, values, predicate)
   }
 
-  async delete (id: string): Promise<boolean> {
-    const row = await this.db.delete(this.t)
-      .where(byRef(this.table, id))
-      .returning({ id: this.table.id })
-    return row.length > 0
+  async delete (
+    id: string,
+    predicate: Predicate<T> = byRef
+  ): Promise<boolean> {
+    return super.delete(id, predicate)
   }
 }
 

@@ -1,17 +1,12 @@
 import { z } from '@hono/zod-openapi'
-import { count, desc, getColumns, type InferSelectModel, type InferInsertModel, type SQL, asc } from 'drizzle-orm'
+import { count, asc, desc, getColumns, type InferSelectModel, type InferInsertModel, type SQL } from 'drizzle-orm'
 import { uuid, timestamp, type PgTable, type PgColumn } from 'drizzle-orm/pg-core'
+import type { BaseTable, Predicate } from '../../../types.ts'
 import { type Database } from '../../../db.ts'
 import { type SortField } from '../../../types.ts'
 import t from '../../../utils/strings/intl.ts'
 import byID from '../predicates/by-id.ts'
 import env from '../../../env.ts'
-
-export type BaseTable = PgTable & {
-  id: PgColumn
-  created: PgColumn
-  updated: PgColumn
-}
 
 export interface ListOptions {
   offset: number
@@ -98,8 +93,11 @@ class BaseRepository<T extends BaseTable> {
     return row as InferSelectModel<T> ?? null
   }
 
-  async get (id: string): Promise<InferSelectModel<T> | null> {
-    return await this.find(byID(this.table, id))
+  async get (
+    id: string,
+    predicate: Predicate<T> = byID
+  ): Promise<InferSelectModel<T> | null> {
+    return await this.find(predicate(this.table, id))
   }
 
   async list ({
@@ -122,18 +120,22 @@ class BaseRepository<T extends BaseTable> {
 
   async update (
     id: string,
-    values: Partial<InferInsertModel<T>>
+    values: Partial<InferInsertModel<T>>,
+    predicate: Predicate<T> = byID
   ): Promise<InferSelectModel<T> | null> {
     const [row] = await this.db.update(this.t)
       .set(values)
-      .where(byID(this.table, id))
+      .where(predicate(this.table, id))
       .returning()
     return row as InferSelectModel<T> ?? null
   }
 
-  async delete (id: string): Promise<boolean> {
+  async delete (
+    id: string,
+    predicate: Predicate<T> = byID
+  ): Promise<boolean> {
     const row = await this.db.delete(this.t)
-      .where(byID(this.table, id))
+      .where(predicate(this.table, id))
       .returning({ id: this.table.id })
     return row.length > 0
   }
