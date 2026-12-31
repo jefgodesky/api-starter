@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { pgTable, uuid, PgDialect } from 'drizzle-orm/pg-core/index'
+import { pgTable, uuid, PgDialect } from 'drizzle-orm/pg-core'
 import byID from './by-id.ts'
 
 describe('byID', () => {

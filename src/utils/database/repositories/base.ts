@@ -1,6 +1,6 @@
 import { z } from '@hono/zod-openapi'
 import { count, desc, getColumns, type InferSelectModel, type InferInsertModel, type SQL, asc } from 'drizzle-orm'
-import { uuid, timestamp, type PgTable, type PgColumn } from 'drizzle-orm/pg-core/index'
+import { uuid, timestamp, type PgTable, type PgColumn } from 'drizzle-orm/pg-core'
 import { type Database } from '../../../db.ts'
 import { type SortField } from '../../../types.ts'
 import t from '../../../utils/strings/intl.ts'

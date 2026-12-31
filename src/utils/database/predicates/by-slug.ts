@@ -1,5 +1,5 @@
 import { eq, type SQL } from 'drizzle-orm'
-import { type PgColumn } from 'drizzle-orm/pg-core/index'
+import { type PgColumn } from 'drizzle-orm/pg-core'
 
 const bySlug = <T extends { slug: PgColumn }> (
   table: T,

@@ -1,6 +1,6 @@
 import { z } from '@hono/zod-openapi'
 import { type SQL } from 'drizzle-orm'
-import { type PgColumn } from 'drizzle-orm/pg-core/index'
+import { type PgColumn } from 'drizzle-orm/pg-core'
 import byID from './by-id.ts'
 import bySlug from './by-slug.ts'
 

@@ -1,5 +1,5 @@
 import { generateDrizzleJson, generateMigration } from 'drizzle-kit/api-postgres'
-import { type PgTable } from 'drizzle-orm/pg-core/index'
+import { type PgTable } from 'drizzle-orm/pg-core'
 import { sql } from 'drizzle-orm'
 import { type Database } from '../../db.ts'
 

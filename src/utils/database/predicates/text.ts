@@ -1,6 +1,5 @@
-import { type SQL } from 'drizzle-orm'
-import { type PgColumn } from 'drizzle-orm/pg-core/index'
-import { eq, inArray, and, ilike } from 'drizzle-orm/sqlite-core/expressions'
+import { and, eq, ilike, inArray, type SQL } from 'drizzle-orm'
+import { type PgColumn } from 'drizzle-orm/pg-core'
 import escapeLike from '../escape-like.ts'
 
 export interface TextCondition {

@@ -1,5 +1,5 @@
 import { and, eq, inArray, gt, gte, lt, lte, between, type SQL } from 'drizzle-orm'
-import { type PgColumn } from 'drizzle-orm/pg-core/index'
+import { type PgColumn } from 'drizzle-orm/pg-core'
 
 export interface NumericCondition<V> {
   eq: V

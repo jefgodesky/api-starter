@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { pgTable, uuid, varchar, PgDialect } from 'drizzle-orm/pg-core/index'
+import { pgTable, uuid, varchar, PgDialect } from 'drizzle-orm/pg-core'
 import filterText, { type TextCondition } from './text.ts'
 
 describe('filterText', () => {

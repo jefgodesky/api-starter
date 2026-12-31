@@ -1,4 +1,4 @@
-import { pgTable, text } from 'drizzle-orm/pg-core/index'
+import { pgTable, text } from 'drizzle-orm/pg-core'
 import { sluggerTable } from '../../../utils/database/repositories/slugger.ts'
 
 const table = pgTable('widgets', {

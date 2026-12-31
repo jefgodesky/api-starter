@@ -1,6 +1,5 @@
-import { type PgColumn, type PgTable } from 'drizzle-orm/pg-core/index'
+import { varchar, type PgColumn, type PgTable } from 'drizzle-orm/pg-core'
 import { type InferInsertModel, type InferSelectModel } from 'drizzle-orm'
-import { varchar } from 'drizzle-orm/pg-core'
 import { type z } from '@hono/zod-openapi'
 import { isUUID } from '@revolutionarygamesco/common'
 import toSlug, { SLUG_LENGTH, SLUG_PATTERN } from '../../strings/slugs/to.ts'

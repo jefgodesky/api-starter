@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { pgTable, uuid, smallint, timestamp, PgDialect } from 'drizzle-orm/pg-core/index'
+import { pgTable, uuid, smallint, timestamp, PgDialect } from 'drizzle-orm/pg-core'
 import filterNumeric, { type NumericCondition } from './num.ts'
 
 describe('filterNumeric', () => {
