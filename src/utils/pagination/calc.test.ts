@@ -40,7 +40,7 @@ describe('calculatePages', () => {
     ['when the last page is full', 0, 20, { first: 0, next: 10, last: 10 }],
     ['on a full last page', 10, 20, { first: 0, prev: 0, last: 10 }],
     ['with a weird offset', 5, 99, { first: 0, prev: 0, next: 10, last: 90 }],
-    ['past the end', 200, 99, { first: 0, prev: 80, last: 90 }]
+    ['past the end', 200, 99, { first: 0, prev: 90, last: 90 }]
   ] as Array<[string, number, number, PageLimits]>)('calculates page limits %s', (_desc, offset, total, expected) => {
     vi.mocked(getPageSize).mockReturnValue(10)
     expect(calculatePages(offset, total)).toEqual(expected)

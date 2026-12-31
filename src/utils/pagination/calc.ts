@@ -18,7 +18,7 @@ const calculatePages = (
 
   const base = getPageStart(offset)
   const last = getPageStart(Math.max(total - 1, 0))
-  const prev = clamp(base - size, 0, last - size)
+  const prev = clamp(base - size, 0, last)
   const next = base + size
 
   const limits: PageLimits = { first: 0, last }
