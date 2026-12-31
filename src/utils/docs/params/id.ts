@@ -9,7 +9,6 @@ const createIdPathSchema = () => {
         in: 'path',
         required: true
       },
-      required: ['id'],
       description: t('docs.base.id.desc'),
       example: t('docs.base.id.example')
     })
