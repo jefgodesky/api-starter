@@ -1,4 +1,4 @@
-import { type Database } from '../../db.ts'
+import { type Database } from '../../types.ts'
 
 export interface MockQuery {
   method: string

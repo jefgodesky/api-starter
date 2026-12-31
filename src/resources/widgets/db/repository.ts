@@ -1,6 +1,6 @@
-import SluggerRepository from '../../../utils/database/repositories/slugger.ts'
+import { type Database } from '../../../types.ts'
 import table from './table.ts'
-import db, { type Database } from '../../../db.ts'
+import db from '../../../db.ts'
 
 export type WidgetRecord = typeof table.$inferSelect
 

@@ -1,7 +1,7 @@
 import { generateDrizzleJson, generateMigration } from 'drizzle-kit/api-postgres'
 import { type PgTable } from 'drizzle-orm/pg-core'
 import { sql } from 'drizzle-orm'
-import { type Database } from '../../db.ts'
+import { type Database } from '../../types.ts'
 
 const createTestDBTable = async (
   name: string,
