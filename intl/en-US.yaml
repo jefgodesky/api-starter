@@ -118,6 +118,10 @@ docs:
       200:
         main: >
           Returns a paginated list of all of the widgets available.
+      422:
+        main: >
+          You’ve supplied a base query parameter, like a `sort` field that
+          doesn’t exist or can’t be sorted by.
     get:
       200:
         main: >

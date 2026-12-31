@@ -1,8 +1,9 @@
 import { createRoute } from '@hono/zod-openapi'
 import { StatusCodes } from 'http-status-codes'
+import { select as schema } from '../schemas.ts'
+import { documentValidationQueryError } from '../../../utils/docs/errors/index.ts'
 import cacheControl from '../../../middlewares/cache/control.ts'
 import documentResponse from '../../../utils/docs/response.ts'
-import { select as schema } from '../schemas.ts'
 import createPageSchema from '../../../utils/docs/page.ts'
 import createListQuerySchema from '../../../utils/docs/params/list.ts'
 import WidgetRepository from '../db/repository.ts'
@@ -20,7 +21,8 @@ const route = createRoute({
     cacheControl()
   ],
   responses: {
-    ...documentResponse(StatusCodes.OK, t('docs.widgets.list.200.main'), createPageSchema(schema))
+    ...documentResponse(StatusCodes.OK, t('docs.widgets.list.200.main'), createPageSchema(schema)),
+    ...documentValidationQueryError('docs.widgets.list.422.main', meta.examples.root)
   }
 })
 

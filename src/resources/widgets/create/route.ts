@@ -1,6 +1,6 @@
 import { createRoute } from '@hono/zod-openapi'
 import { StatusCodes } from 'http-status-codes'
-import { documentConflict, documentValidationError } from '../../../utils/docs/errors/index.ts'
+import { documentConflict, documentValidationBodyError } from '../../../utils/docs/errors/index.ts'
 import documentRequest from '../../../utils/docs/request.ts'
 import documentResponse from '../../../utils/docs/response.ts'
 import { insert, select } from '../schemas.ts'
@@ -17,7 +17,7 @@ const route = createRoute({
   responses: {
     ...documentResponse(StatusCodes.OK, t('docs.widgets.create.200.main'), select),
     ...documentConflict('docs.widgets.create.409.main', meta.examples.root),
-    ...documentValidationError('docs.widgets.create.422.main', meta.examples.root)
+    ...documentValidationBodyError('docs.widgets.create.422.main', meta.examples.root)
   }
 })
 
