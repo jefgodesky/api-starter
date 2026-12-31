@@ -1,5 +1,5 @@
 import { defineConfig } from 'drizzle-kit'
-import getDBURL from './src/utils/strings/db-url'
+import credentials from './src/utils/database/credentials'
 import env from './src/env'
 
 if (process.argv.includes('studio') && !env.RUN_STUDIO) {
@@ -10,5 +10,5 @@ export default defineConfig({
   out: './src/migrations',
   schema: './src/resources/**/db/table.ts',
   dialect: 'postgresql',
-  dbCredentials: { url: getDBURL() }
+  dbCredentials: { ...credentials, ssl: false }
 })
