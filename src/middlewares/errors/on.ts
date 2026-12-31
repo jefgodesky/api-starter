@@ -9,7 +9,7 @@ export const ProblemContentType = 'application/problem+json'
 
 const onError: ErrorHandler = (err, context) => {
   const status = getErrorStatus(err)
-  if (status === StatusCodes.INTERNAL_SERVER_ERROR) context.var.logger.withError(err).error('Unhandled error')
+  if (status >= StatusCodes.INTERNAL_SERVER_ERROR) context.var.logger.withError(err).error('Unhandled error')
 
   if (err instanceof HTTPException && err.res) copyHeaders(err.res.headers, context)
   return context.json(createErrorResponse(err, context), status, {
