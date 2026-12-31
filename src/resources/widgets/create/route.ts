@@ -7,14 +7,15 @@ import documentResponse from '../../../utils/docs/response.ts'
 import exampleError from '../../../utils/docs/examples/error.ts'
 import { insert, select } from '../schemas.ts'
 import t from '../../../utils/strings/intl.ts'
+import meta from '../meta.ts'
 
-const conflict = exampleError('conflict', 'widgets')
-const validation = exampleError('validation', 'widgets', {
+const conflict = exampleError('conflict', meta.examples.root)
+const validation = exampleError('validation', meta.examples.root, {
   issues: [{ target: 'body', pointer: '/title', detail: 'Too big: expected string to have <=255 characters', code: 'too_big' }]
 })
 
 const route = createRoute({
-  tags: [t('docs.widgets.name')],
+  tags: meta.tags,
   method: 'post',
   path: '/',
   request: {

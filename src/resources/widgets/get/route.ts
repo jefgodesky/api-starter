@@ -7,13 +7,14 @@ import createRefPathSchema from '../../../utils/docs/params/ref.ts'
 import exampleError from '../../../utils/docs/examples/error.ts'
 import { select } from '../schemas.ts'
 import t from '../../../utils/strings/intl.ts'
+import meta from '../meta.ts'
 
-const nowhere = exampleError('notFound', 'widgets/nowhere', {
-  cause: { type: 'widget' }
+const nowhere = exampleError('notFound', meta.examples.nowhere, {
+  cause: { type: meta.type }
 })
 
 const route = createRoute({
-  tags: [t('docs.widgets.name')],
+  tags: meta.tags,
   method: 'get',
   path: '/{ref}',
   request: {

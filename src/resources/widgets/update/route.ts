@@ -8,17 +8,18 @@ import createRefPathSchema from '../../../utils/docs/params/ref.ts'
 import exampleError from '../../../utils/docs/examples/error.ts'
 import { select, update } from '../schemas.ts'
 import t from '../../../utils/strings/intl.ts'
+import meta from '../meta.ts'
 
-const conflict = exampleError('conflict', 'widgets')
-const nowhere = exampleError('notFound', 'widgets/nowhere', {
-  cause: { type: 'widget' }
+const conflict = exampleError('conflict', meta.examples.single)
+const nowhere = exampleError('notFound', meta.examples.nowhere, {
+  cause: { type: meta.type }
 })
-const validation = exampleError('validation', 'widgets', {
+const validation = exampleError('validation', meta.examples.single, {
   issues: [{ target: 'body', pointer: '/title', detail: 'Too big: expected string to have <=255 characters', code: 'too_big' }]
 })
 
 const route = createRoute({
-  tags: [t('docs.widgets.name')],
+  tags: meta.tags,
   method: 'patch',
   path: '/{ref}',
   request: {

@@ -1,4 +1,5 @@
 import createRouter from '../../utils/routers/router.ts'
+import meta from './meta.ts'
 
 import createRoute from './create/route.ts'
 import listRoute from './list/route.ts'
@@ -12,7 +13,7 @@ import getHandler from './get/handler.ts'
 import updateHandler from './update/handler.ts'
 import deleteHandler from './delete/handler.ts'
 
-const widgets = createRouter('widgets')
+const widgets = createRouter(meta.name)
 widgets.router.openapi(createRoute, createHandler)
 widgets.router.openapi(listRoute, listHandler)
 widgets.router.openapi(getRoute, getHandler)

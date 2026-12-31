@@ -7,9 +7,10 @@ import createPageSchema from '../../../utils/docs/page.ts'
 import createListQuerySchema from '../../../utils/docs/params/list.ts'
 import WidgetRepository from '../db/repository.ts'
 import t from '../../../utils/strings/intl.ts'
+import meta from '../meta.ts'
 
 const route = createRoute({
-  tags: [t('docs.widgets.name')],
+  tags: meta.tags,
   method: 'get',
   path: '/',
   request: {
