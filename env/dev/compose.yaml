@@ -72,7 +72,7 @@ services:
         - action: sync
           path: ../../src
           target: /api/src
-        - action: sync
+        - action: sync+restart
           path: ../../intl
           target: /api/intl
         - action: sync

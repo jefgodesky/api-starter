@@ -17,11 +17,12 @@ export const loadDict = (): Record<string, unknown> => {
   return parse(yaml) as Record<string, unknown>
 }
 
+const dict = loadDict()
+
 const t = (
   key: string,
   data: Record<string, unknown> = {}
 ): string => {
-  const dict = loadDict()
   const template = getNestedValue(dict, key)
   if (key === NOT_FOUND_KEY && !isString(template)) return BASE_ERROR
   return isString(template)
