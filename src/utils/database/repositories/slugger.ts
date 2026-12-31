@@ -1,7 +1,6 @@
+import { z } from '@hono/zod-openapi'
 import { varchar, type PgColumn } from 'drizzle-orm/pg-core'
 import { type InferInsertModel, type InferSelectModel } from 'drizzle-orm'
-import { type z } from '@hono/zod-openapi'
-import { isUUID } from '@revolutionarygamesco/common'
 import toSlug, { SLUG_LENGTH, SLUG_PATTERN } from '../../strings/slugs/to.ts'
 import generateSlug from '../../strings/slugs/gen.ts'
 import byRef from '../predicates/by-ref.ts'
@@ -29,8 +28,10 @@ export const sluggerInputSchema = {
   title: (schema: z.ZodString) => sluggerSchema.title(schema.trim()),
   slug: (schema: z.ZodString) => sluggerSchema.slug(
     schema
+      .normalize('NFC')
+      .toLowerCase()
       .regex(SLUG_PATTERN, t('errors.schema.slug.format'))
-      .refine(slug => !isUUID(slug), t('errors.schema.slug.uuid'))
+      .refine(slug => !z.uuid().safeParse(slug).success, t('errors.schema.slug.uuid'))
   ).openapi({ pattern: SLUG_PATTERN.source })
 }
 

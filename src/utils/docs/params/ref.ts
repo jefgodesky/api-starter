@@ -7,7 +7,7 @@ const createRefPathSchema = () => z.object({
       description: t('docs.base.id.desc'),
       example: t('docs.base.id.example')
     }),
-    z.string().min(1).max(255).openapi({
+    z.string().min(1).max(255).normalize('NFC').toLowerCase().openapi({
       description: t('docs.base.slug.desc'),
       example: t('docs.base.slug.example')
     })
