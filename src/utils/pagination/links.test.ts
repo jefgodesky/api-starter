@@ -26,6 +26,18 @@ describe('getPaginationLinks', () => {
     ])
   })
 
+  it('returns pagination links for the second page', async () => {
+    const getPaginationLinks = await setEnv()
+    const limits: PageLimits = { first: 0, prev: 0, next: 20, last: 90 }
+    const actual = getPaginationLinks(new URL('https://test.com/path?i=10'), limits)
+    expect(parseLink(actual)).toEqual([
+      { url: 'https://test.com/path', rel: 'first' },
+      { url: 'https://test.com/path', rel: 'prev' },
+      { url: 'https://test.com/path?i=20', rel: 'next' },
+      { url: 'https://test.com/path?i=90', rel: 'last' }
+    ])
+  })
+
   it('returns pagination links for a page in the middle', async () => {
     const getPaginationLinks = await setEnv()
     const limits: PageLimits = { first: 0, prev: 40, next: 60, last: 90 }
@@ -53,7 +65,6 @@ describe('getPaginationLinks', () => {
     const getPaginationLinks = await setEnv()
     const limits: PageLimits = { first: 0, prev: 20, next: 60, last: 90 }
     const actual = getPaginationLinks(new URL('https://test.com/path'), limits, 20)
-    console.log(actual)
     expect(parseLink(actual)).toEqual([
       { url: 'https://test.com/path?n=20', rel: 'first' },
       { url: 'https://test.com/path?i=20&n=20', rel: 'prev' },
@@ -65,7 +76,7 @@ describe('getPaginationLinks', () => {
   it('preserves other parameters', async () => {
     const getPaginationLinks = await setEnv()
     const limits: PageLimits = { first: 0, prev: 40, next: 60, last: 90 }
-    const actual = getPaginationLinks(new URL('https://test.com/path?a=1&b=2'), limits)
+    const actual = getPaginationLinks(new URL('https://test.com/path?a=1&b=2&i=50'), limits)
     expect(parseLink(actual)).toEqual([
       { url: 'https://test.com/path?a=1&b=2', rel: 'first' },
       { url: 'https://test.com/path?a=1&b=2&i=40', rel: 'prev' },
