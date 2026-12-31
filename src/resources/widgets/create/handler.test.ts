@@ -99,6 +99,15 @@ describe('POST /widgets', () => {
       expect(record.slug).toMatch(expected)
     })
 
+    it.each([
+      'title',
+      'description'
+    ])('returns 400 if %s contains a null character', async (field) => {
+      const body = JSON.stringify({ ...basicInput, [field]: '\u0000' })
+      const res = await api.request(path, { ...base, body })
+      expect(res.status).toBe(StatusCodes.BAD_REQUEST)
+    })
+
     it('returns 409 if you try to submit a duplicate slug', async () => {
       const existing = await repo.create(basicInput)
       id = existing.id

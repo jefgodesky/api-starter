@@ -79,5 +79,10 @@ describe('GET /widgets/{id}', () => {
       expect(res.status).toBe(StatusCodes.OK)
       expect(await res.json()).toEqual(expected)
     })
+
+    it('returns 400 if ref contains a null character', async () => {
+      const res = await api.request(versionPath('/%00'))
+      expect(res.status).toBe(StatusCodes.BAD_REQUEST)
+    })
   })
 })

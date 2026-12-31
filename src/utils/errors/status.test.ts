@@ -14,6 +14,11 @@ describe('getErrorStatus', () => {
     expect(getErrorStatus(err)).toBe(StatusCodes.CONFLICT)
   })
 
+  it('returns 400 for invalid text', () => {
+    const err = Object.assign(new Error('Query failed'), { cause: { code: '22021' } })
+    expect(getErrorStatus(err)).toBe(StatusCodes.BAD_REQUEST)
+  })
+
   it('returns 500 for an unknown error', () => {
     expect(getErrorStatus(new Error('WTF is this?'))).toBe(StatusCodes.INTERNAL_SERVER_ERROR)
   })
