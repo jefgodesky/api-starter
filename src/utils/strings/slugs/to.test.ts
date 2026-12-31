@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
-import toSlug from './to.ts'
+import { isUUID } from '@revolutionarygamesco/common'
+import toSlug, { SLUG_PATTERN } from './to.ts'
 
 describe('toSlug', () => {
   it('slugifies a string', () => {
@@ -21,11 +22,17 @@ describe('toSlug', () => {
     expect(toSlug(`${word} b`)).toBe(word)
   })
 
-  it.each(['', '???', '🎉'])('returns null for an unsluggable string like "%j"', (str) => {
-    expect(toSlug(str)).toBeNull()
+  it.each(['', '???', '🎉'])('generates a random slug for an unsluggable string like %j', (str) => {
+    const slug = toSlug(str)
+    expect(slug).toMatch(SLUG_PATTERN)
+    expect(toSlug(str)).not.toBe(slug)
   })
 
-  it('returns null if the slug turns out to be a UUID', () => {
-    expect(toSlug(crypto.randomUUID())).toBeNull()
+  it('creates a random slug if the slug turns out to be a UUID', () => {
+    const uuid = crypto.randomUUID()
+    const slug = toSlug(uuid)
+    expect(slug).not.toBe(uuid)
+    expect(slug).toMatch(SLUG_PATTERN)
+    expect(isUUID(slug)).toBe(false)
   })
 })
