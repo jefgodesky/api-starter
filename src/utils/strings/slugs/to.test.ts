@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import toSlug from './slug.ts'
+import toSlug from './to.ts'
 
 describe('toSlug', () => {
   it('slugifies a string', () => {

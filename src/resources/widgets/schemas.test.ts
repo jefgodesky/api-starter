@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { OpenAPIHono } from '@hono/zod-openapi'
-import { SLUG_PATTERN } from '../../utils/strings/slug.ts'
+import { SLUG_PATTERN } from '../../utils/strings/slugs/to.ts'
 import { insert, update } from './schemas.ts'
 
 describe('Widget schemas', () => {
