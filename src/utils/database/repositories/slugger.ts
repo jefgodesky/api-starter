@@ -4,6 +4,7 @@ import { varchar } from 'drizzle-orm/pg-core'
 import { type z } from '@hono/zod-openapi'
 import { isUUID } from '@revolutionarygamesco/common'
 import toSlug, { SLUG_LENGTH, SLUG_PATTERN } from '../../strings/slugs/to.ts'
+import generateSlug from '../../strings/slugs/gen.ts'
 import byRef from '../predicates/by-ref.ts'
 import t from '../../strings/intl.ts'
 import BaseRepository, { baseTable, baseSchema, type BaseTable } from './base.ts'
@@ -16,7 +17,7 @@ export type SluggerTable = BaseTable & {
 export const sluggerTable = {
   ...baseTable,
   title: varchar({ length: 255 }).notNull(),
-  slug: varchar({ length: SLUG_LENGTH }).unique()
+  slug: varchar({ length: SLUG_LENGTH }).notNull().unique().$defaultFn(generateSlug)
 }
 
 export const sluggerSchema = {
@@ -32,6 +33,13 @@ export const sluggerInputSchema = {
       .regex(SLUG_PATTERN, t('errors.schema.slug.format'))
       .refine(slug => !isUUID(slug), t('errors.schema.slug.uuid'))
   ).openapi({ pattern: SLUG_PATTERN.source })
+}
+
+export const sluggerInsertSchema = {
+  ...sluggerInputSchema,
+  slug: (schema: z.ZodString) => sluggerInputSchema.slug(schema)
+    .nullable()
+    .transform(slug => slug ?? undefined)
 }
 
 class SluggerRepository<T extends SluggerTable> extends BaseRepository<T> {

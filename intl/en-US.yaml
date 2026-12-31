@@ -98,7 +98,8 @@ docs:
       request:
         body: >
           Provide a name and description for the widget that you’d like
-          to create.
+          to create. If you leave out the slug or set it to `null`, one will be
+          generated for you.
       200:
         main: >
           Create a new widget.
@@ -125,7 +126,8 @@ docs:
       request:
         body: >
           The updates you wish to make. If you don’t include a field, its value
-          will remain unchanged. Update a value to `null` to remove it.
+          will remain unchanged. Update an optional value to `null` to remove it.
+          Titles and slugs are required.
       200:
         main: >
           The widget has been updated.

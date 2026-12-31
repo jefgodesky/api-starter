@@ -3,7 +3,7 @@ CREATE TABLE "widgets" (
 	"created" timestamp with time zone DEFAULT now() NOT NULL,
 	"updated" timestamp with time zone DEFAULT now() NOT NULL,
 	"title" varchar(255) NOT NULL,
-	"slug" varchar(255) UNIQUE,
+	"slug" varchar(255) NOT NULL UNIQUE,
 	"description" text
 );
 

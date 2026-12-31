@@ -55,6 +55,10 @@ describe('Widget schemas', () => {
       expect(update.parse({ description: null })).toEqual({ description: null })
     })
 
+    it('rejects a null slug', () => {
+      expect(update.safeParse({ slug: null }).success).toBe(false)
+    })
+
     it('rejects an empty update', () => {
       expect(update.safeParse({}).success).toBe(false)
     })

@@ -78,9 +78,10 @@ describe('PATCH /widgets/{id}', () => {
       ['a title that’s only spaces', { title: '   ' }],
       ['a slug with invalid characters', { slug: 'Hello World/?#' }],
       ['a slug that’s a UUID', { slug: crypto.randomUUID() }],
+      ['a null slug', { slug: null }],
       ['an update with no fields', {}],
       ['an update with only server-managed fields', { id: crypto.randomUUID() }]
-    ] as Array<[string, Record<string, string>]>)('rejects %s', async (_desc, input) => {
+    ] as Array<[string, Record<string, string | null>]>)('rejects %s', async (_desc, input) => {
       const res = await patch(input)
       expect(res.status).toBe(StatusCodes.UNPROCESSABLE_ENTITY)
       expect(update).not.toHaveBeenCalled()

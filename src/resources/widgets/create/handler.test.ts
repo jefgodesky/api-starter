@@ -82,6 +82,23 @@ describe('POST /widgets', () => {
       expect(updated).not.toBe(nope.updated)
     })
 
+    it.each([
+      ['omitted', {}, /^generated-slug$/],
+      ['null', { slug: null }, /^generated-slug$/],
+      ['null and the title is unsluggable', { title: '???', slug: null }, /^[A-Za-z0-9]{10}$/]
+    ])('generates a slug if it is %s', async (_desc, input, expected) => {
+      const res = await api.request(path, {
+        ...base,
+        body: JSON.stringify({ title: 'Generated Slug', ...input })
+      })
+
+      const record = await res.json() as WidgetRecord
+      id = record.id
+
+      expect(res.status).toBe(StatusCodes.OK)
+      expect(record.slug).toMatch(expected)
+    })
+
     it('returns 409 if you try to submit a duplicate slug', async () => {
       const existing = await repo.create(basicInput)
       id = existing.id

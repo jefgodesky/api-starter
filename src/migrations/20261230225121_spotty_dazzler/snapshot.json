@@ -2,7 +2,7 @@
   "type": "diff",
   "version": "10",
   "dialect": "postgres",
-  "id": "2869d307-7d03-4e47-b4fc-fed77c32bf25",
+  "id": "0007febb-a6f0-461c-8738-44d3e52c8c38",
   "prevIds": [
     "1a4e6461-b30d-4b35-b393-93f6146dc713"
   ],
@@ -110,7 +110,7 @@
         "name": "slug",
         "type": "varchar(255)",
         "typeSchema": null,
-        "notNull": false,
+        "notNull": true,
         "dimensions": 0,
         "default": null,
         "generated": null,
