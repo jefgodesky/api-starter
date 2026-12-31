@@ -5,7 +5,7 @@ import createError, { type ErrorCause } from '../../errors/create.ts'
 import createErrorResponse from '../../errors/response.ts'
 import versionPath from '../../version/path.ts'
 
-const exampleError = (
+const createExampleError = (
   key: ErrorKey,
   path: string,
   options: {
@@ -22,4 +22,4 @@ const exampleError = (
   return createErrorResponse(err, context)
 }
 
-export default exampleError
+export default createExampleError
