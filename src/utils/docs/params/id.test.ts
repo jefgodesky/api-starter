@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest'
 import { OpenAPIHono, createRoute } from '@hono/zod-openapi'
 import { registerPaginationParams } from './pagination.ts'
+import getOpenAPI from '../openapi.ts'
 import createIdPathSchema from './id.ts'
 
 describe('createIdPathSchema', () => {
@@ -15,8 +16,7 @@ describe('createIdPathSchema', () => {
       request: { params: createIdPathSchema() },
       responses: { 200: { description: 'OK' } }
     }), c => c.body(null, 200))
-    const doc = api.getOpenAPIDocument({ openapi: '3.0.0', info: { title: 'Test', version: '1' } })
-    return doc.paths[path]?.get?.parameters
+    return getOpenAPI(api).paths?.[path]?.get?.parameters
   }
 
   it('registers an ID path parameter', () => {

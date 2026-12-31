@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import { OpenAPIHono } from '@hono/zod-openapi'
+import getOpenAPI from '../openapi.ts'
 import PaginationQuerySchema, { registerPaginationParams } from './pagination.ts'
 
 describe('PaginationQuerySchema', () => {
@@ -26,7 +27,7 @@ describe('registerPaginationParams', () => {
   it('registers i and n', () => {
     const api = new OpenAPIHono()
     registerPaginationParams(api)
-    const { components } = api.getOpenAPIDocument({ openapi: '3.0.0', info: { title: 'Test', version: '1' } })
+    const { components } = getOpenAPI(api)
     expect(components?.parameters?.PageOffset).toMatchObject({ name: 'i', in: 'query' })
     expect(components?.parameters?.PageSize).toMatchObject({ name: 'n', in: 'query' })
   })

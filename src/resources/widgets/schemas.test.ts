@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest'
 import { OpenAPIHono } from '@hono/zod-openapi'
 import { SLUG_PATTERN } from '../../utils/strings/slugs/to.ts'
 import { insert, update } from './schemas.ts'
+import getOpenAPI from '../../utils/docs/openapi.ts'
 
 describe('Widget schemas', () => {
   const title = 'Test'
@@ -42,7 +43,7 @@ describe('Widget schemas', () => {
   ])('documents the slug pattern for %s', (name, schema) => {
     const api = new OpenAPIHono()
     api.openAPIRegistry.register(name, schema)
-    const doc = api.getOpenAPIDocument({ openapi: '3.0.0', info: { title: 'Test', version: '1' } })
+    const doc = getOpenAPI(api)
     expect(doc.components?.schemas?.[name]).toHaveProperty('properties.slug.pattern', SLUG_PATTERN.source)
   })
 
