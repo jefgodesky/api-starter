@@ -18,6 +18,12 @@ describe('createErrorResponse', () => {
     })
   })
 
+  it('defaults to generic resource', () => {
+    const { title, detail } = createErrorResponse(createError('notFound'), context)
+    expect(title).toBe('Resource Not Found')
+    expect(detail).toBe('The requested resource at /test could not be found.')
+  })
+
   it('reports validation issues', () => {
     const issue = {
       detail: 'Invalid input: expected string, received boolean',

@@ -18,6 +18,7 @@ const createErrorResponse = (
   const key = status === statusCodes.validation && !issues ? undefined : errorKeys.get(status)
   const prefix = `errors.http.${key ?? 'generic'}`
   const data = {
+    type: { cap: t('errors.notFound.cap'), lower: t('errors.notFound.lower') },
     ...(isHTTPException ? getErrorCause(err) : {}),
     reason: STATUS_CODES[status] ?? 'Error',
     context

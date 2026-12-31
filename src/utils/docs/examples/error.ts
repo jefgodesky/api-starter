@@ -1,7 +1,7 @@
 import { type ErrorResponse, type ValidationErrorResponse } from '../../errors/schemas.ts'
 import { type Issue } from '../../errors/validation/schemas.ts'
 import { type ErrorKey } from '../../errors/codes.ts'
-import createError from '../../errors/create.ts'
+import createError, { type ErrorCause } from '../../errors/create.ts'
 import createErrorResponse from '../../errors/response.ts'
 import versionPath from '../../version/path.ts'
 
@@ -9,7 +9,7 @@ const exampleError = (
   key: ErrorKey,
   path: string,
   options: {
-    cause?: Record<string, unknown>
+    cause?: ErrorCause
     issues?: Issue[]
   } = {}
 ): ErrorResponse | ValidationErrorResponse => {
