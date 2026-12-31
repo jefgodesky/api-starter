@@ -1,4 +1,4 @@
-import { varchar, type PgColumn, type PgTable } from 'drizzle-orm/pg-core'
+import { varchar, type PgColumn } from 'drizzle-orm/pg-core'
 import { type InferInsertModel, type InferSelectModel } from 'drizzle-orm'
 import { type z } from '@hono/zod-openapi'
 import { isUUID } from '@revolutionarygamesco/common'
@@ -42,10 +42,6 @@ export const sluggerInsertSchema = {
 }
 
 class SluggerRepository<T extends SluggerTable> extends BaseRepository<T> {
-  protected override get t (): PgTable {
-    return this.table as PgTable
-  }
-
   async create (
     values: InferInsertModel<T>
   ): Promise<InferSelectModel<T>> {
