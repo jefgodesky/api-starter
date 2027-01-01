@@ -1,12 +1,9 @@
-import { z } from '@hono/zod-openapi'
 import { count, asc, desc, getColumns, type InferSelectModel, type InferInsertModel, type SQL } from 'drizzle-orm'
-import { uuid, timestamp, type PgTable, type PgColumn } from 'drizzle-orm/pg-core'
-import type { BaseTable, Predicate } from '../../../types.ts'
-import { type Database } from '../../../db.ts'
-import { type SortField } from '../../../types.ts'
-import t from '../../../utils/strings/intl.ts'
-import byID from '../predicates/by-id.ts'
-import env from '../../../env.ts'
+import { type PgTable, type PgColumn } from 'drizzle-orm/pg-core'
+import type { Database, SortField } from '../../../../types.ts'
+import type { BaseTable, Predicate } from './fields.ts'
+import byID from '../../predicates/by-id.ts'
+import env from '../../../../env.ts'
 
 export interface ListOptions {
   offset: number
@@ -19,25 +16,6 @@ export interface Page<R> {
   records: R[]
   total: number
 }
-
-export const baseTable = {
-  id: uuid().defaultRandom().notNull().primaryKey(),
-  created: timestamp({ withTimezone: true }).defaultNow().notNull(),
-  updated: timestamp({ withTimezone: true }).defaultNow().notNull()
-}
-
-export const baseSchema = {
-  id: (schema: z.ZodUUID) => schema.openapi({ description: t('docs.base.id.desc'), example: t('docs.base.id.example') }),
-  created: (schema: z.ZodDate) => schema.openapi({ description: t('docs.base.created.desc'), example: t('docs.base.created.example') }),
-  updated: (schema: z.ZodDate) => schema.openapi({ description: t('docs.base.updated.desc'), example: t('docs.base.updated.example') })
-}
-
-export const serverManagedColumns = Object.fromEntries(
-  Object.keys(baseTable).map(key => [key, true])
-) as { readonly [K in keyof typeof baseTable]: true }
-
-export const requireFields = <T extends z.ZodObject>(schema: T) =>
-  schema.refine(values => Object.keys(values).length > 0, t('errors.schema.update.empty'))
 
 class BaseRepository<T extends BaseTable> {
   constructor (

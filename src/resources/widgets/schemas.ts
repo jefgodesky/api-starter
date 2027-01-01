@@ -1,17 +1,5 @@
-import { z } from '@hono/zod-openapi'
-import { createInsertSchema, createSelectSchema, createUpdateSchema } from 'drizzle-orm/zod'
-import { requireFields, serverManagedColumns } from '../../utils/database/repositories/base.ts'
-import { sluggerSchema, sluggerInputSchema, sluggerInsertSchema } from '../../utils/database/repositories/slugger.ts'
-import t from '../../utils/strings/intl.ts'
+import toSchemas from '../../utils/database/fields/schemas.ts'
+import fields from './db/fields.ts'
 import table from './db/table.ts'
 
-const fields = {
-  ...sluggerSchema,
-  description: (schema: z.ZodString) => schema.min(1).openapi({ description: t('docs.widgets.fields.description.desc'), example: t('docs.widgets.fields.description.example') })
-}
-
-export const select = createSelectSchema(table, fields)
-export const insert = createInsertSchema(table, { ...fields, ...sluggerInsertSchema }).omit(serverManagedColumns)
-export const update = requireFields(
-  createUpdateSchema(table, { ...fields, ...sluggerInputSchema }).omit(serverManagedColumns)
-)
+export const { select, insert, update } = toSchemas(table, fields)

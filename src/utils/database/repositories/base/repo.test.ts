@@ -3,17 +3,19 @@ import { sql, eq, asc, desc, type SQL } from 'drizzle-orm'
 import { drizzle } from 'drizzle-orm/node-postgres'
 import { pgTable, varchar, PgDialect } from 'drizzle-orm/pg-core'
 import { isUUID } from '@revolutionarygamesco/common'
-import createMockDB, { type MockQuery } from '../../testing/db.ts'
-import createTestDBTable from '../../testing/db-table.ts'
-import env from '../../../env.ts'
-import db from '../../../db.ts'
-import BaseRepository, { baseTable } from './base.ts'
+import createMockDB, { type MockQuery } from '../../../testing/db.ts'
+import createTestDBTable from '../../../testing/db-table.ts'
+import env from '../../../../env.ts'
+import db from '../../../../db.ts'
+import baseFields from './fields.ts'
+import cols from '../../fields/cols.ts'
+import BaseRepository from './repo.ts'
 
 const { RUN_INT_TESTS } = env
 
 const tableName = 'repo_test'
 const table = pgTable(tableName, {
-  ...baseTable,
+  ...cols(baseFields),
   name: varchar({ length: 255 }).notNull()
 })
 

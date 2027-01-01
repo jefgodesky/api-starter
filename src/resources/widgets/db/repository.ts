@@ -1,4 +1,5 @@
 import { type Database } from '../../../types.ts'
+import SluggerRepository from '../../../utils/database/repositories/slugger/repo.ts'
 import table from './table.ts'
 import db from '../../../db.ts'
 

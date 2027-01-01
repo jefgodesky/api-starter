@@ -1,17 +1,19 @@
 import { describe, beforeAll, beforeEach, afterEach, afterAll, it, expect } from 'vitest'
 import { sql, type SQL } from 'drizzle-orm'
 import { pgTable, PgDialect } from 'drizzle-orm/pg-core'
-import createMockDB, { type MockQuery } from '../../testing/db.ts'
-import createTestDBTable from '../../testing/db-table.ts'
-import isNotUniqueError from '../is-not-unique-error.ts'
-import env from '../../../env.ts'
-import db from '../../../db.ts'
-import SluggerRepository, { sluggerTable } from './slugger.ts'
+import createMockDB, { type MockQuery } from '../../../testing/db.ts'
+import createTestDBTable from '../../../testing/db-table.ts'
+import isNotUniqueError from '../../is-not-unique-error.ts'
+import env from '../../../../env.ts'
+import db from '../../../../db.ts'
+import sluggerFields from './fields.ts'
+import cols from '../../fields/cols.ts'
+import SluggerRepository from './repo.ts'
 
 const { RUN_INT_TESTS } = env
 
 const tableName = 'slugger_test'
-const table = pgTable(tableName, sluggerTable)
+const table = pgTable(tableName, cols(sluggerFields))
 
 const render = (clause: unknown) => new PgDialect().sqlToQuery(clause as SQL)
 
