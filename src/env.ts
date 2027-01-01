@@ -10,7 +10,7 @@ const generateSecret = (): string => {
 
 const EnvSchema = z.object({
   BASE_URL: z.string().default('http://localhost:8000'),
-  JWT_SECRET: z.string().default(generateSecret),
+  AUTH_SECRET: z.string().default(generateSecret),
   MAX_PAGE_SIZE: z.coerce.number().default(100),
   DEFAULT_PAGE_SIZE: z.coerce.number().default(10),
   DEFAULT_LANG: z.string()
