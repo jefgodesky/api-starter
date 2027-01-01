@@ -37,7 +37,7 @@
     "@loglayer/hono": "^2.4.0",
     "@loglayer/plugin-redaction": "^4.1.0",
     "@loglayer/transport-pino": "^3.3.0",
-    "@revolutionarygamesco/common": "^1.6.3",
+    "@revolutionarygamesco/common": "^1.6.4",
     "@scalar/hono-api-reference": "^0.12.30",
     "better-auth": "^1.7.32",
     "crypto-random-string": "^6.0.0",
