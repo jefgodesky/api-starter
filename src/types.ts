@@ -1,6 +1,7 @@
 import { type HonoLogLayerVariables } from '@loglayer/hono'
 import {
   OpenAPIHono,
+  type z,
   type RouteConfig,
   type RouteConfigToEnv,
   type RouteHandler
@@ -33,7 +34,7 @@ export interface SortField {
 }
 
 export type Database = PgAsyncDatabase<NodePgQueryResultHKT, any>
-  id: PgColumn
+
 export type Refinement = (schema: any) => z.ZodType
 
 export interface Field {
@@ -43,4 +44,6 @@ export interface Field {
   create: Refinement | false
 }
 
-export type Predicate<T extends BaseTable> = (table: T, id: string) => SQL
+export type Fields = Record<string, Field>
+
+export type DatabaseTable<F extends Fields> = PgTable & { [K in keyof F]: PgColumn }
