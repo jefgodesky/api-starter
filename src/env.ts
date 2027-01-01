@@ -6,7 +6,7 @@ const DEFAULT_AUTH_SECRET = 'do-not-use'
 const EnvSchema = z.object({
   NODE_ENV: z.string().default('development'),
   BASE_URL: z.string().default('http://localhost:8000'),
-  AUTH_SECRET: z.string().default(DEFAULT_AUTH_SECRET),
+  AUTH_SECRET: z.string().min(32).default(DEFAULT_AUTH_SECRET),
   MAX_PAGE_SIZE: z.coerce.number().default(100),
   DEFAULT_PAGE_SIZE: z.coerce.number().default(10),
   DEFAULT_LANG: z.string()
