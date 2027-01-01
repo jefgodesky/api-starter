@@ -1,5 +1,5 @@
-import { type APIRouteHandler } from '../../../types.ts'
 import { StatusCodes } from 'http-status-codes'
+import { type APIRouteHandler } from '../../../types.ts'
 import route from './route.ts'
 import createError from '../../../utils/errors/create.ts'
 import WidgetRepository from '../db/repository.ts'

@@ -61,7 +61,7 @@ describe('DELETE /widgets/{id}', () => {
 
     beforeAll(async () => {
       repo = new WidgetRepository()
-      const res = await repo.create({ title: 'Test', slug: id, description: 'Test' })
+      const res = await repo.create({ title: 'Test', description: 'Test' })
       id = res.id
       path = versionPath(`/${id}`)
     })
