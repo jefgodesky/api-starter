@@ -1,7 +1,5 @@
-import { generateRandomString, LETTERS_LOWERCASE, DIGITS } from '@revolutionarygamesco/common'
+import cryptoRandomString from 'crypto-random-string'
 
-const generateSlug = (): string => {
-  return generateRandomString(10, [...LETTERS_LOWERCASE, ...DIGITS])
-}
+const generateSlug = (): string => cryptoRandomString({ length: 10, type: 'alphanumeric' }).toLowerCase()
 
 export default generateSlug
