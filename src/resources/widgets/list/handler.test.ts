@@ -6,6 +6,7 @@ import createTestAPI from '../../../utils/testing/api.ts'
 import versionPath from '../../../utils/version/path.ts'
 import WidgetRepository, { type WidgetRecord } from '../db/repository.ts'
 import parseLink from '../../../utils/testing/link.ts'
+import generateSlug from '../../../utils/strings/slugs/gen.ts'
 import t from '../../../utils/strings/intl.ts'
 import env from '../../../env.ts'
 import db from '../../../db.ts'
@@ -76,7 +77,7 @@ describe('GET /widgets', () => {
     })
 
     beforeEach(async () => {
-      const record = await repo.create({ title: `Test Record ${crypto.randomUUID()}`, description: 'Test' })
+      const record = await repo.create({ title: 'Test', slug: generateSlug(), description: 'Test' })
       id = record.id
     })
 

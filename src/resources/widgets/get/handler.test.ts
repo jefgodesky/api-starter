@@ -3,6 +3,7 @@ import { type API } from '../../../utils/routers/api.ts'
 import { StatusCodes } from 'http-status-codes'
 import createTestAPI from '../../../utils/testing/api.ts'
 import versionPath from '../../../utils/version/path.ts'
+import generateSlug from '../../../utils/strings/slugs/gen.ts'
 import WidgetRepository from '../db/repository.ts'
 import env from '../../../env.ts'
 import db from '../../../db.ts'
@@ -60,7 +61,7 @@ describe('GET /widgets/{id}', () => {
     })
 
     beforeEach(async () => {
-      const record = await repo.create({ title: `Test Record ${crypto.randomUUID()}`, description: 'Test' })
+      const record = await repo.create({ title: 'Test', slug: generateSlug(), description: 'Test' })
       id = record.id
       path = versionPath(`/${id}`)
       expected = JSON.parse(JSON.stringify(record))

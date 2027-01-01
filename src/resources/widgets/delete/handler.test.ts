@@ -3,6 +3,7 @@ import { type API } from '../../../utils/routers/api.ts'
 import { StatusCodes } from 'http-status-codes'
 import createTestAPI from '../../../utils/testing/api.ts'
 import versionPath from '../../../utils/version/path.ts'
+import generateSlug from '../../../utils/strings/slugs/gen.ts'
 import WidgetRepository from '../db/repository.ts'
 import env from '../../../env.ts'
 import db from '../../../db.ts'
@@ -61,7 +62,7 @@ describe('DELETE /widgets/{id}', () => {
 
     beforeAll(async () => {
       repo = new WidgetRepository()
-      const res = await repo.create({ title: 'Test', description: 'Test' })
+      const res = await repo.create({ title: 'Test', slug: generateSlug(), description: 'Test' })
       id = res.id
       path = versionPath(`/${id}`)
     })
