@@ -38,7 +38,6 @@
     "@loglayer/transport-pino": "^3.3.0",
     "@revolutionarygamesco/common": "^1.6.5",
     "@scalar/hono-api-reference": "^0.12.30",
-    "better-auth": "^1.7.32",
     "crypto-random-string": "^6.0.0",
     "drizzle-orm": "1.0.0-rc.6",
     "hono": "^4.12.5",
