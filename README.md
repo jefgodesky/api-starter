@@ -8,7 +8,6 @@ A template for creating new RESTful APIs with
 [PostgreSQL](https://www.postgresql.org/),
 [Drizzle](https://orm.drizzle.team/),
 [Zod](https://zod.dev/),
-[BetterAuth](https://better-auth.com/),
 [Docker](https://www.docker.com/),
 [OpenAPI](https://www.openapis.org/), and
 [NeoStandard](https://github.com/neostandard/neostandard). Includes:
@@ -17,9 +16,8 @@ A template for creating new RESTful APIs with
   schemas that are translated to database tables and
   [OpenAPI](https://www.openapis.org/) documentation.
 - **Role-based permissions.** Endpoints are already set up for users to
-  authenticate through OAuth 2.0 servers using [BetterAuth](https://better-auth.com/)
-  with role-based access control with ownership-scoped permissions already
-  set up.
+  authenticate through OAuth 2.0 servers with role-based access control 
+  and ownership-scoped permissions already set up.
 - **Continuous deployment.** Everything is fully Dockerized, with
   a fully-functional continuous deployment pipeline using
   [GitHub Actions](https://github.com/features/actions).
